@@ -76,7 +76,7 @@
       const riempimento = traguardo ? '#f2b134' : via ? '#7fc0a8' : tinte[k % tinte.length];
       pezzi.push(`<rect x="${f(c.x - l / 2)}" y="${f(c.y - a / 2)}" width="${f(l)}" height="${f(a)}" rx="7" fill="${riempimento}" stroke="#101a3a" stroke-width="1.2"/>`);
       pezzi.push(testo(c.x - l / 2 + 8, c.y - a / 2 + 9, String(k), 8, '#101a3a', 'font-weight="bold"'));
-      if (via) pezzi.push(testo(c.x + 4, c.y + 8, 'VIA', 11, '#101a3a', 'font-weight="bold"'));
+      if (via) pezzi.push(testo(c.x + 7, c.y - a / 2 + 9, 'VIA', 8.5, '#101a3a', 'font-weight="bold"'));
       if (traguardo) pezzi.push(stella(c.x + 4, c.y + 2, 10, '#fff6dd'));
       if (k % 5 === 0 && !via && !traguardo) pezzi.push(stella(c.x + l / 2 - 7, c.y - a / 2 + 7, 3.4, '#22356b', 0.8));
     });
