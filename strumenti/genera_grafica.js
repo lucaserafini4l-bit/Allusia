@@ -10,7 +10,10 @@ const qrcode = require(path.join(radice, 'vendor', 'qrcode-generator', 'qrcode.j
 global.self = global;
 require(path.join(radice, 'js', 'comune.js'));
 
-fs.writeFileSync(path.join(radice, 'assets', 'tabellone.svg'), Tabellone.svg({ stampa: true }) + '\n');
+// Nel file da stampare la pittura è incorporata: basta quello.
+const pittura = fs.readFileSync(path.join(radice, 'assets', 'tabellone-maiolica.jpg')).toString('base64');
+fs.writeFileSync(path.join(radice, 'assets', 'tabellone.svg'),
+  Tabellone.svg({ stampa: true, immagine: 'data:image/jpeg;base64,' + pittura }) + '\n');
 console.log('assets/tabellone.svg');
 
 const sito = process.argv[2];

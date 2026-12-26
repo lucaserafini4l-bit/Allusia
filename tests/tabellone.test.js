@@ -11,55 +11,43 @@ const RADICE = path.join(__dirname, '..');
 const Tabellone = require(path.join(RADICE, 'js', 'tabellone.js'));
 const leggi = (p) => fs.readFileSync(path.join(RADICE, p), 'utf8').replace(/\r\n/g, '\n');
 const attributo = (tag, nome) => Number(new RegExp(`\\s${nome}="([-\\d.]+)"`).exec(tag)[1]);
-const casellePiene = (svg) => svg.match(/<rect [^>]*rx="7"[^>]*>/g) || [];
-const distanza = (a, b) => Math.abs(a.colonna - b.colonna) + Math.abs(a.riga - b.riga);
+const casellePiene = (svg) => [...svg.matchAll(/<g class="casella" data-n="(\d+)"/g)].map((m) => Number(m[1]));
 
-test('31 caselle distinte, ognuna accanto alla successiva, senza scorciatoie', () => {
-  const celle = Tabellone.CELLE;
-  assert.equal(celle.length, 31);
-  assert.equal(new Set(celle.map((c) => c.colonna + ',' + c.riga)).size, 31);
-  for (let k = 0; k < 30; k++) assert.equal(distanza(celle[k], celle[k + 1]), 1, `da ${k} a ${k + 1}`);
+test('31 caselle: passo regolare, nessuna sovrapposta, serpentina dal basso in alto', () => {
+  const centri = Tabellone.CENTRI;
+  assert.equal(centri.length, 31);
+  const d = (a, b) => Math.hypot(centri[a][0] - centri[b][0], centri[a][1] - centri[b][1]);
+  for (let k = 0; k < 30; k++) assert.ok(d(k, k + 1) > 35 && d(k, k + 1) < 50, `da ${k} a ${k + 1}`);
   for (let a = 0; a < 31; a++) {
-    for (let b = a + 2; b < 31; b++) assert.ok(distanza(celle[a], celle[b]) > 1, `percorso ambiguo tra ${a} e ${b}`);
+    for (let b = a + 1; b < 31; b++) assert.ok(d(a, b) > Tabellone.raggio(a) + Tabellone.raggio(b), `${a} e ${b} si sovrappongono`);
   }
-  // Serpentina: le righe piene si percorrono a versi alternati.
+  // Serpentina: tre tratti a versi alternati.
   const versi = [];
   for (let k = 0; k < 30; k++) {
-    const d = Math.sign(celle[k + 1].colonna - celle[k].colonna);
-    if (d && versi.at(-1) !== d) versi.push(d);
+    const dx = centri[k + 1][0] - centri[k][0];
+    if (Math.abs(dx) > 30 && versi.at(-1) !== Math.sign(dx)) versi.push(Math.sign(dx));
   }
-  assert.deepEqual(versi, [1, -1, 1, -1]);
+  assert.deepEqual(versi, [1, -1, 1]);
 });
 
 test('i centri stanno nel tabellone; si parte in basso e si arriva in alto', () => {
   for (let k = 0; k <= 30; k++) {
     const c = Tabellone.centro(k);
-    assert.ok(c.x > 0 && c.x < Tabellone.LARGHEZZA && c.y > 0 && c.y < Tabellone.ALTEZZA, `casella ${k}`);
+    const r = Tabellone.raggio(k);
+    assert.ok(c.x >= r && c.x <= Tabellone.LARGHEZZA - r && c.y >= r && c.y <= Tabellone.ALTEZZA - r, `casella ${k}`);
   }
   assert.ok(Tabellone.centro(0).y > Tabellone.centro(30).y);
   assert.deepEqual(Tabellone.centro(45), Tabellone.centro(30));
   assert.deepEqual(Tabellone.centro(-3), Tabellone.centro(0));
 });
 
-test('nel disegno: 31 riquadri numerati 0..30, al posto giusto e senza sovrapporsi', () => {
+test('nel disegno: la pittura, 31 numeri da 0 a 30 e lo strato delle pedine', () => {
   const svg = Tabellone.svg();
-  const riquadri = casellePiene(svg).map((t) => ({
-    x: attributo(t, 'x'), y: attributo(t, 'y'), l: attributo(t, 'width'), a: attributo(t, 'height')
-  }));
-  assert.equal(riquadri.length, 31);
-  riquadri.forEach((r, k) => {
-    const c = Tabellone.centro(k);
-    assert.ok(Math.abs(r.x + r.l / 2 - c.x) < 0.1 && Math.abs(r.y + r.a / 2 - c.y) < 0.1, `riquadro ${k}`);
-    assert.ok(r.x >= 0 && r.y >= 0 && r.x + r.l <= Tabellone.LARGHEZZA && r.y + r.a <= Tabellone.ALTEZZA);
-    for (let j = k + 1; j < 31; j++) {
-      const q = riquadri[j];
-      const sovrapposti = r.x < q.x + q.l && q.x < r.x + r.l && r.y < q.y + q.a && q.y < r.y + r.a;
-      assert.ok(!sovrapposti, `le caselle ${k} e ${j} si sovrappongono`);
-    }
-  });
-  const numeri = [...svg.matchAll(/<text [^>]*>(\d+)<\/text>/g)].map((m) => Number(m[1]));
-  assert.deepEqual(numeri, Array.from({ length: 31 }, (_, i) => i));
+  assert.ok(svg.includes(`<image href="${Tabellone.IMMAGINE}"`));
+  assert.ok(fs.statSync(path.join(RADICE, Tabellone.IMMAGINE)).size < 400_000, 'immagine troppo pesante');
+  assert.deepEqual(casellePiene(svg), Array.from({ length: 31 }, (_, i) => i));
   assert.ok(svg.includes('<g class="pedine"></g>'));
+  xmlBenFormato(svg, 'tabellone sullo schermo');
 });
 
 function xmlBenFormato(testo, nome) {
@@ -76,15 +64,18 @@ function xmlBenFormato(testo, nome) {
 
 test('assets/tabellone.svg è quello del generatore, stampabile in A3 con le regole', () => {
   const file = leggi('assets/tabellone.svg');
-  assert.equal(file, Tabellone.svg({ stampa: true }) + '\n', 'rigenerare con: node strumenti/genera_grafica.js');
+  const pittura = fs.readFileSync(path.join(RADICE, 'assets', 'tabellone-maiolica.jpg')).toString('base64');
+  const atteso = Tabellone.svg({ stampa: true, immagine: 'data:image/jpeg;base64,' + pittura }) + '\n';
+  assert.ok(file === atteso, 'rigenerare con: node strumenti/genera_grafica.js');
   assert.match(file, /viewBox="0 0 420 297" width="420mm" height="297mm"/);
   assert.match(file, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
-  xmlBenFormato(file.trim(), 'tabellone.svg');
+  const senzaPittura = file.replace(pittura, '').trim();
+  xmlBenFormato(senzaPittura, 'tabellone.svg');
   for (const pezzo of ['Allusia', 'Narratore', 'due a testa', 'Narratore 0, altri 2', 'massimo 3', 'si arriva a 30']) {
-    assert.ok(file.includes(pezzo), 'manca: ' + pezzo);
+    assert.ok(senzaPittura.includes(pezzo), 'manca: ' + pezzo);
   }
   assert.equal(casellePiene(file).length, 31);
-  assert.ok(!/href=|<image|<script|url\((?!#)/.test(file), 'il file da stampare non deve dipendere da risorse esterne');
+  assert.ok(!/href="(?!data:)|<script|url\((?!#)/.test(senzaPittura), 'il file da stampare non deve dipendere da risorse esterne');
 });
 
 test('assets/qr-sito.svg è il QR dell\'indirizzo pubblicato nel README', () => {

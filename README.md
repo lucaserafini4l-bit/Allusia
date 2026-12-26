@@ -33,7 +33,7 @@ Per usare un codice scelto da te, apri `…/Allusia/?stanza=ABCD` (4 lettere).
 
 ## Tabellone da stampare
 
-[`assets/tabellone.svg`](assets/tabellone.svg): formato A3 orizzontale, percorso da 0 a 30.
+[`assets/tabellone.svg`](assets/tabellone.svg): formato A3 orizzontale, pannello di maiolica con il percorso da 0 a 30 (il dipinto è generato con Higgsfield, numeri e pedine sono disegnati dal codice).
 
 ## Se qualcosa non va
 

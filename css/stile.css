@@ -1,9 +1,9 @@
 :root {
-  --notte: #101a3a;
-  --blu: #1d2b57;
-  --blu-chiaro: #2d4079;
-  --crema: #f6e7c8;
-  --ocra: #f2b134;
+  --notte: #111f4a;
+  --blu: #1c2f6b;
+  --blu-chiaro: #33498c;
+  --crema: #f7f0dd;
+  --ocra: #e3a830;
   --terracotta: #d9674f;
   --testo: #f3f1e7;
   --sommesso: #aab5dc;
@@ -226,7 +226,7 @@ body[data-fase="voto"] .sala, body[data-fase="risultati"] .sala, body[data-fase=
   grid-template-columns: minmax(0, 1fr) minmax(360px, 1.15fr);
 }
 .plancia { position: sticky; top: 16px; }
-.plancia svg { width: 100%; height: auto; max-height: calc(100vh - 90px); display: block; }
+.plancia svg { width: 100%; height: auto; max-height: calc(100vh - 90px); display: block; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)); }
 .pannello { min-width: 0; }
 .pedina { transition: transform 0.24s ease-in-out; }
 
