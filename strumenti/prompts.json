@@ -1,0 +1,1002 @@
+[
+ {
+  "id": 1,
+  "scena": "Una scala che esce da una tazza di caffè e arriva fino alla luna",
+  "letture": [
+   "ambizione",
+   "risveglio",
+   "sogno"
+  ],
+  "prompt": "Una scala che esce da una tazza di caffè e arriva fino alla luna, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 2,
+  "scena": "Un faro acceso in mezzo a un campo di grano al crepuscolo",
+  "letture": [
+   "speranza",
+   "errore",
+   "attesa"
+  ],
+  "prompt": "Un faro acceso in mezzo a un campo di grano al crepuscolo, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 3,
+  "scena": "Un vecchio orologio da parete usato come nido da due uccellini",
+  "letture": [
+   "tempo",
+   "famiglia",
+   "casa"
+  ],
+  "prompt": "Un vecchio orologio da parete usato come nido da due uccellini, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 4,
+  "scena": "Una porticina socchiusa nel tronco di un albero gigantesco, da cui esce una luce dorata",
+  "letture": [
+   "segreto",
+   "invito",
+   "rifugio"
+  ],
+  "prompt": "Una porticina socchiusa nel tronco di un albero gigantesco, da cui esce una luce dorata, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 5,
+  "scena": "Una barchetta di carta in una pozzanghera che riflette una grande città",
+  "letture": [
+   "infanzia",
+   "viaggio",
+   "fragilità"
+  ],
+  "prompt": "Una barchetta di carta in una pozzanghera che riflette una grande città, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 6,
+  "scena": "Un ombrello aperto sotto il quale piove, mentre tutto intorno è sereno",
+  "letture": [
+   "malinconia",
+   "ribaltamento",
+   "riparo"
+  ],
+  "prompt": "Un ombrello aperto sotto il quale piove, mentre tutto intorno è sereno, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 7,
+  "scena": "Un pesce rosso che nuota dentro una lampadina accesa",
+  "letture": [
+   "idea",
+   "prigione",
+   "meraviglia"
+  ],
+  "prompt": "Un pesce rosso che nuota dentro una lampadina accesa, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 8,
+  "scena": "Una valigia aperta su un pavimento di legno, con dentro un intero mare in movimento",
+  "letture": [
+   "nostalgia",
+   "partenza",
+   "ricordo"
+  ],
+  "prompt": "Una valigia aperta su un pavimento di legno, con dentro un intero mare in movimento, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 9,
+  "scena": "Una chiave enorme conficcata nella sabbia di un deserto",
+  "letture": [
+   "mistero",
+   "soluzione",
+   "abbandono"
+  ],
+  "prompt": "Una chiave enorme conficcata nella sabbia di un deserto, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 10,
+  "scena": "Un filo rosso che parte da un gomitolo e attraversa tetti e finestre di un paese",
+  "letture": [
+   "legame",
+   "destino",
+   "indagine"
+  ],
+  "prompt": "Un filo rosso che parte da un gomitolo e attraversa tetti e finestre di un paese, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 11,
+  "scena": "Una figura minuscola che innaffia una nuvola piantata in un vaso",
+  "letture": [
+   "cura",
+   "pazienza",
+   "illusione"
+  ],
+  "prompt": "Una figura minuscola che innaffia una nuvola piantata in un vaso, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 12,
+  "scena": "Una sedia vuota sulla cima di una montagna sopra le nuvole",
+  "letture": [
+   "potere",
+   "solitudine",
+   "pace"
+  ],
+  "prompt": "Una sedia vuota sulla cima di una montagna sopra le nuvole, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 13,
+  "scena": "Un pianoforte mezzo sommerso in uno stagno, con ninfee sui tasti",
+  "letture": [
+   "memoria",
+   "silenzio",
+   "rinascita"
+  ],
+  "prompt": "Un pianoforte mezzo sommerso in uno stagno, con ninfee sui tasti, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 14,
+  "scena": "Una busta chiusa con ceralacca che vola trainata da uno sciame di lucciole",
+  "letture": [
+   "messaggio",
+   "amore",
+   "urgenza"
+  ],
+  "prompt": "Una busta chiusa con ceralacca che vola trainata da uno sciame di lucciole, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 15,
+  "scena": "Uno specchio in un bosco autunnale che riflette lo stesso bosco in primavera",
+  "letture": [
+   "cambiamento",
+   "inganno",
+   "desiderio"
+  ],
+  "prompt": "Uno specchio in un bosco autunnale che riflette lo stesso bosco in primavera, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 16,
+  "scena": "Una grande lumaca che porta sul guscio un villaggio con le finestre illuminate",
+  "letture": [
+   "lentezza",
+   "responsabilità",
+   "casa"
+  ],
+  "prompt": "Una grande lumaca che porta sul guscio un villaggio con le finestre illuminate, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 17,
+  "scena": "Un funambolo in equilibrio su un filo teso tra due comignoli",
+  "letture": [
+   "equilibrio",
+   "rischio",
+   "routine"
+  ],
+  "prompt": "Un funambolo in equilibrio su un filo teso tra due comignoli, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 18,
+  "scena": "Una giostra deserta che gira da sola sotto la neve",
+  "letture": [
+   "infanzia",
+   "fantasmi",
+   "ripetizione"
+  ],
+  "prompt": "Una giostra deserta che gira da sola sotto la neve, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 19,
+  "scena": "Un labirinto di siepi visto dall'alto a forma di impronta digitale",
+  "letture": [
+   "identità",
+   "ricerca",
+   "confusione"
+  ],
+  "prompt": "Un labirinto di siepi visto dall'alto a forma di impronta digitale, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 20,
+  "scena": "Un palloncino legato con uno spago a una pesante ancora",
+  "letture": [
+   "leggerezza",
+   "legame",
+   "addio"
+  ],
+  "prompt": "Un palloncino legato con uno spago a una pesante ancora, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 21,
+  "scena": "Una mela tagliata con dentro una piccola stanza arredata e illuminata",
+  "letture": [
+   "tentazione",
+   "rifugio",
+   "interiorità"
+  ],
+  "prompt": "Una mela tagliata con dentro una piccola stanza arredata e illuminata, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 22,
+  "scena": "Un treno a vapore che esce dalle pagine di un libro aperto",
+  "letture": [
+   "storie",
+   "partenza",
+   "fantasia"
+  ],
+  "prompt": "Un treno a vapore che esce dalle pagine di un libro aperto, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 23,
+  "scena": "Una maschera sorridente appoggiata su un davanzale mentre fuori piove",
+  "letture": [
+   "finzione",
+   "tristezza",
+   "teatro"
+  ],
+  "prompt": "Una maschera sorridente appoggiata su un davanzale mentre fuori piove, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 24,
+  "scena": "Due sedie a dondolo su una zattera in mare aperto",
+  "letture": [
+   "compagnia",
+   "deriva",
+   "calma"
+  ],
+  "prompt": "Due sedie a dondolo su una zattera in mare aperto, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 25,
+  "scena": "Una mano di pietra coperta di muschio che custodisce un seme luminoso",
+  "letture": [
+   "creazione",
+   "protezione",
+   "eredità"
+  ],
+  "prompt": "Una mano di pietra coperta di muschio che custodisce un seme luminoso, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 26,
+  "scena": "Un gatto nero seduto la cui ombra sul muro è quella di una tigre",
+  "letture": [
+   "coraggio",
+   "apparenza",
+   "pericolo"
+  ],
+  "prompt": "Un gatto nero seduto la cui ombra sul muro è quella di una tigre, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 27,
+  "scena": "Una finestra calda e illuminata dentro un iceberg",
+  "letture": [
+   "solitudine",
+   "calore",
+   "segreto"
+  ],
+  "prompt": "Una finestra calda e illuminata dentro un iceberg, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 28,
+  "scena": "Un albero le cui foglie sono piccole buste da lettera portate via dal vento",
+  "letture": [
+   "notizie",
+   "separazione",
+   "autunno"
+  ],
+  "prompt": "Un albero le cui foglie sono piccole buste da lettera portate via dal vento, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 29,
+  "scena": "Una clessidra gigante in cui nevica sopra una piccola città",
+  "letture": [
+   "tempo",
+   "inverno",
+   "attesa"
+  ],
+  "prompt": "Una clessidra gigante in cui nevica sopra una piccola città, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 30,
+  "scena": "Un minuscolo viaggiatore che plana su un lago appeso a un'enorme foglia",
+  "letture": [
+   "salvezza",
+   "leggerezza",
+   "stagioni"
+  ],
+  "prompt": "Un minuscolo viaggiatore che plana su un lago appeso a un'enorme foglia, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 31,
+  "scena": "Un vecchio scarpone da cui cresce un fiore altissimo",
+  "letture": [
+   "abbandono",
+   "rinascita",
+   "cammino"
+  ],
+  "prompt": "Un vecchio scarpone da cui cresce un fiore altissimo, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 32,
+  "scena": "Un astronauta su un'altalena appesa a un pianeta con gli anelli",
+  "letture": [
+   "gioco",
+   "distanza",
+   "meraviglia"
+  ],
+  "prompt": "Un astronauta su un'altalena appesa a un pianeta con gli anelli, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 33,
+  "scena": "Una tavola apparecchiata per due in mezzo al bosco, con una sedia rovesciata",
+  "letture": [
+   "litigio",
+   "fuga",
+   "attesa"
+  ],
+  "prompt": "Una tavola apparecchiata per due in mezzo al bosco, con una sedia rovesciata, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 34,
+  "scena": "Un acquario sul davanzale in cui i pesci guardano la pioggia fuori",
+  "letture": [
+   "libertà",
+   "invidia",
+   "casa"
+  ],
+  "prompt": "Un acquario sul davanzale in cui i pesci guardano la pioggia fuori, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 35,
+  "scena": "Un pescatore seduto su una falce di luna che pesca stelle in un lago",
+  "letture": [
+   "sogni",
+   "pazienza",
+   "fortuna"
+  ],
+  "prompt": "Un pescatore seduto su una falce di luna che pesca stelle in un lago, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 36,
+  "scena": "Un cassetto aperto nel fianco di una collina, pieno di nuvole",
+  "letture": [
+   "ricordi",
+   "scoperta",
+   "disordine"
+  ],
+  "prompt": "Un cassetto aperto nel fianco di una collina, pieno di nuvole, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 37,
+  "scena": "Un cavallo a dondolo in cima a una collina mentre sotto corre una mandria vera",
+  "letture": [
+   "immaginazione",
+   "crescita",
+   "libertà"
+  ],
+  "prompt": "Un cavallo a dondolo in cima a una collina mentre sotto corre una mandria vera, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 38,
+  "scena": "Una candela la cui fiamma ha la forma di un uccellino",
+  "letture": [
+   "fragilità",
+   "speranza",
+   "trasformazione"
+  ],
+  "prompt": "Una candela la cui fiamma ha la forma di un uccellino, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 39,
+  "scena": "Un'isola a forma di balena addormentata con un paesino sul dorso",
+  "letture": [
+   "pericolo",
+   "casa",
+   "quiete"
+  ],
+  "prompt": "Un'isola a forma di balena addormentata con un paesino sul dorso, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 40,
+  "scena": "Una porta rossa in piedi da sola in mezzo a un mare piatto",
+  "letture": [
+   "scelta",
+   "soglia",
+   "assurdo"
+  ],
+  "prompt": "Una porta rossa in piedi da sola in mezzo a un mare piatto, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 41,
+  "scena": "Un piccolo re di carta con una corona troppo grande seduto su una torre di cuscini",
+  "letture": [
+   "potere",
+   "capriccio",
+   "insicurezza"
+  ],
+  "prompt": "Un piccolo re di carta con una corona troppo grande seduto su una torre di cuscini, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 42,
+  "scena": "Un direttore d'orchestra su una roccia che dirige uno stormo di uccelli",
+  "letture": [
+   "controllo",
+   "armonia",
+   "illusione"
+  ],
+  "prompt": "Un direttore d'orchestra su una roccia che dirige uno stormo di uccelli, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 43,
+  "scena": "Una bilancia in perfetto equilibrio con una piuma da un lato e una montagna dall'altro",
+  "letture": [
+   "giustizia",
+   "valore",
+   "peso interiore"
+  ],
+  "prompt": "Una bilancia in perfetto equilibrio con una piuma da un lato e una montagna dall'altro, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 44,
+  "scena": "Un ponte fatto di un lungo nastro di tasti di pianoforte sopra un burrone",
+  "letture": [
+   "musica",
+   "rischio",
+   "fiducia"
+  ],
+  "prompt": "Un ponte fatto di un lungo nastro di tasti di pianoforte sopra un burrone, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 45,
+  "scena": "Un cuore di vetro riparato con cuciture dorate su un tavolo da sarta",
+  "letture": [
+   "guarigione",
+   "amore",
+   "pazienza"
+  ],
+  "prompt": "Un cuore di vetro riparato con cuciture dorate su un tavolo da sarta, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 46,
+  "scena": "Un lupo e una lepre sotto la stessa coperta davanti a un falò",
+  "letture": [
+   "pace",
+   "inganno",
+   "amicizia"
+  ],
+  "prompt": "Un lupo e una lepre sotto la stessa coperta davanti a un falò, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 47,
+  "scena": "Una stanza con il pavimento di erba e il soffitto fatto di onde",
+  "letture": [
+   "ribaltamento",
+   "sogno",
+   "confine"
+  ],
+  "prompt": "Una stanza con il pavimento di erba e il soffitto fatto di onde, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 48,
+  "scena": "Un vecchio telefono a disco sotto una campana di vetro in mezzo a un prato",
+  "letture": [
+   "silenzio",
+   "attesa",
+   "passato"
+  ],
+  "prompt": "Un vecchio telefono a disco sotto una campana di vetro in mezzo a un prato, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 49,
+  "scena": "Un corridoio con una fila di porte sempre più piccole",
+  "letture": [
+   "crescita",
+   "scelta",
+   "paura"
+  ],
+  "prompt": "Un corridoio con una fila di porte sempre più piccole, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 50,
+  "scena": "Un giardiniere che pota con le cesoie le ombre degli alberi",
+  "letture": [
+   "assurdo",
+   "ordine",
+   "cura"
+  ],
+  "prompt": "Un giardiniere che pota con le cesoie le ombre degli alberi, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 51,
+  "scena": "Un minuscolo circo con tendone e luci dentro un cappello a cilindro rovesciato",
+  "letture": [
+   "spettacolo",
+   "magia",
+   "nostalgia"
+  ],
+  "prompt": "Un minuscolo circo con tendone e luci dentro un cappello a cilindro rovesciato, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 52,
+  "scena": "Un paio di grandi ali appese a un attaccapanni accanto alla porta di casa",
+  "letture": [
+   "rinuncia",
+   "riposo",
+   "segreto"
+  ],
+  "prompt": "Un paio di grandi ali appese a un attaccapanni accanto alla porta di casa, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 53,
+  "scena": "Una nave a vela che ara un campo lasciando solchi come onde",
+  "letture": [
+   "fatica",
+   "errore",
+   "avventura"
+  ],
+  "prompt": "Una nave a vela che ara un campo lasciando solchi come onde, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 54,
+  "scena": "Una grande conchiglia sezionata con dentro una scala a chiocciola abitata",
+  "letture": [
+   "ascolto",
+   "profondità",
+   "casa"
+  ],
+  "prompt": "Una grande conchiglia sezionata con dentro una scala a chiocciola abitata, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 55,
+  "scena": "Un camminatore di spalle che porta il sole dentro lo zaino",
+  "letture": [
+   "ottimismo",
+   "peso",
+   "responsabilità"
+  ],
+  "prompt": "Un camminatore di spalle che porta il sole dentro lo zaino, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 56,
+  "scena": "Un bosco di matite colorate giganti attraversato da un sentiero",
+  "letture": [
+   "creatività",
+   "scuola",
+   "scelta"
+  ],
+  "prompt": "Un bosco di matite colorate giganti attraversato da un sentiero, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 57,
+  "scena": "Un albero le cui radici sottoterra formano una città capovolta",
+  "letture": [
+   "origini",
+   "segreto",
+   "crescita"
+  ],
+  "prompt": "Un albero le cui radici sottoterra formano una città capovolta, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 58,
+  "scena": "Un binocolo puntato sul mare le cui lenti mostrano montagne",
+  "letture": [
+   "prospettiva",
+   "desiderio",
+   "bugia"
+  ],
+  "prompt": "Un binocolo puntato sul mare le cui lenti mostrano montagne, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 59,
+  "scena": "Una sarta che cuce insieme due lembi di cielo",
+  "letture": [
+   "riconciliazione",
+   "riparo",
+   "creazione"
+  ],
+  "prompt": "Una sarta che cuce insieme due lembi di cielo, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 60,
+  "scena": "Un castello di carte su uno scoglio nella tempesta",
+  "letture": [
+   "precarietà",
+   "resistenza",
+   "azzardo"
+  ],
+  "prompt": "Un castello di carte su uno scoglio nella tempesta, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 61,
+  "scena": "Una volpe che legge sotto un lampione in mezzo alla foresta",
+  "letture": [
+   "astuzia",
+   "studio",
+   "solitudine"
+  ],
+  "prompt": "Una volpe che legge sotto un lampione in mezzo alla foresta, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 62,
+  "scena": "Una bottiglia con un temporale dentro, sul tavolo di una cucina tranquilla",
+  "letture": [
+   "rabbia",
+   "collezione",
+   "previsione"
+  ],
+  "prompt": "Una bottiglia con un temporale dentro, sul tavolo di una cucina tranquilla, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 63,
+  "scena": "Un'altalena vuota ancora in movimento sotto un albero fiorito",
+  "letture": [
+   "assenza",
+   "ricordo",
+   "gioco"
+  ],
+  "prompt": "Un'altalena vuota ancora in movimento sotto un albero fiorito, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 64,
+  "scena": "Un forno a legna acceso che sforna piccoli pianeti",
+  "letture": [
+   "creazione",
+   "casa",
+   "abbondanza"
+  ],
+  "prompt": "Un forno a legna acceso che sforna piccoli pianeti, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 65,
+  "scena": "Una fila ordinata di oche in attesa davanti a un'unica sedia",
+  "letture": [
+   "turno",
+   "conformismo",
+   "desiderio"
+  ],
+  "prompt": "Una fila ordinata di oche in attesa davanti a un'unica sedia, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 66,
+  "scena": "Una stella cadente fermata a mezz'aria da un retino per farfalle",
+  "letture": [
+   "salvataggio",
+   "desiderio",
+   "tempismo"
+  ],
+  "prompt": "Una stella cadente fermata a mezz'aria da un retino per farfalle, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 67,
+  "scena": "Una figura che rimbocca il mare sulla spiaggia come una coperta",
+  "letture": [
+   "tenerezza",
+   "fine giornata",
+   "potere"
+  ],
+  "prompt": "Una figura che rimbocca il mare sulla spiaggia come una coperta, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 68,
+  "scena": "Un topolino che spinge un enorme anello d'oro su per una salita",
+  "letture": [
+   "impresa",
+   "avidità",
+   "proposta"
+  ],
+  "prompt": "Un topolino che spinge un enorme anello d'oro su per una salita, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 69,
+  "scena": "Una macchina da scrivere avvolta dall'edera da cui escono farfalle",
+  "letture": [
+   "ispirazione",
+   "abbandono",
+   "trasformazione"
+  ],
+  "prompt": "Una macchina da scrivere avvolta dall'edera da cui escono farfalle, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 70,
+  "scena": "Un vulcano che erutta coriandoli sopra un paese in festa",
+  "letture": [
+   "rabbia",
+   "festa",
+   "pericolo"
+  ],
+  "prompt": "Un vulcano che erutta coriandoli sopra un paese in festa, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 71,
+  "scena": "Un cigno di carta piegata che nello specchio d'acqua vede un cigno vero",
+  "letture": [
+   "autostima",
+   "illusione",
+   "desiderio"
+  ],
+  "prompt": "Un cigno di carta piegata che nello specchio d'acqua vede un cigno vero, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 72,
+  "scena": "Due finestre di palazzi opposti unite da un filo con panni stesi e buste",
+  "letture": [
+   "vicinanza",
+   "amore",
+   "pettegolezzo"
+  ],
+  "prompt": "Due finestre di palazzi opposti unite da un filo con panni stesi e buste, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 73,
+  "scena": "Una barca con un grande occhio dipinto sulla vela",
+  "letture": [
+   "vigilanza",
+   "curiosità",
+   "rotta"
+  ],
+  "prompt": "Una barca con un grande occhio dipinto sulla vela, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 74,
+  "scena": "Un imbianchino seduto su una nuvola che ridipinge un arcobaleno sbiadito",
+  "letture": [
+   "manutenzione",
+   "nostalgia",
+   "finzione"
+  ],
+  "prompt": "Un imbianchino seduto su una nuvola che ridipinge un arcobaleno sbiadito, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 75,
+  "scena": "Una città costruita sui rami di un corallo asciutto in mezzo al deserto",
+  "letture": [
+   "adattamento",
+   "passato",
+   "meraviglia"
+  ],
+  "prompt": "Una città costruita sui rami di un corallo asciutto in mezzo al deserto, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 76,
+  "scena": "Un'armatura vuota che porge un mazzo di fiori di campo",
+  "letture": [
+   "pace",
+   "timidezza",
+   "memoria"
+  ],
+  "prompt": "Un'armatura vuota che porge un mazzo di fiori di campo, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 77,
+  "scena": "Una brocca crepata da cui sgorga un fiume che diventa un intero paesaggio",
+  "letture": [
+   "incidente",
+   "nascita",
+   "sfogo"
+  ],
+  "prompt": "Una brocca crepata da cui sgorga un fiume che diventa un intero paesaggio, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 78,
+  "scena": "Un orso che dorme abbracciato a una sveglia che suona",
+  "letture": [
+   "pigrizia",
+   "dovere",
+   "tranquillità"
+  ],
+  "prompt": "Un orso che dorme abbracciato a una sveglia che suona, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 79,
+  "scena": "Un teatrino in cui le marionette sedute guardano il pubblico",
+  "letture": [
+   "ribaltamento",
+   "giudizio",
+   "spettacolo"
+  ],
+  "prompt": "Un teatrino in cui le marionette sedute guardano il pubblico, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 80,
+  "scena": "Un fiore gigante aperto con una comoda poltrona al centro",
+  "letture": [
+   "accoglienza",
+   "trappola",
+   "riposo"
+  ],
+  "prompt": "Un fiore gigante aperto con una comoda poltrona al centro, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 81,
+  "scena": "Un cartografo che disegna una mappa da cui si sollevano montagne vere",
+  "letture": [
+   "invenzione",
+   "controllo",
+   "avventura"
+  ],
+  "prompt": "Un cartografo che disegna una mappa da cui si sollevano montagne vere, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 82,
+  "scena": "Un cervo con le corna piene di lanterne accese nella nebbia",
+  "letture": [
+   "guida",
+   "festa",
+   "saggezza"
+  ],
+  "prompt": "Un cervo con le corna piene di lanterne accese nella nebbia, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 83,
+  "scena": "Un'automobile d'epoca coperta di muschio con una tavola da tè sul tetto",
+  "letture": [
+   "tempo fermo",
+   "riuso",
+   "ozio"
+  ],
+  "prompt": "Un'automobile d'epoca coperta di muschio con una tavola da tè sul tetto, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 84,
+  "scena": "Un forziere sul fondo del mare che aperto contiene un cielo stellato",
+  "letture": [
+   "tesoro",
+   "profondità",
+   "sogni"
+  ],
+  "prompt": "Un forziere sul fondo del mare che aperto contiene un cielo stellato, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 85,
+  "scena": "Un grande ago che ricuce una crepa in un muro da cui filtra il mare",
+  "letture": [
+   "rimedio",
+   "difesa",
+   "ostinazione"
+  ],
+  "prompt": "Un grande ago che ricuce una crepa in un muro da cui filtra il mare, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 86,
+  "scena": "Una fila di impronte nella neve che si interrompe a metà di un prato",
+  "letture": [
+   "scomparsa",
+   "volo",
+   "mistero"
+  ],
+  "prompt": "Una fila di impronte nella neve che si interrompe a metà di un prato, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 87,
+  "scena": "Un cappotto senza nessuno dentro che cammina con un bastone nella nebbia",
+  "letture": [
+   "assenza",
+   "identità",
+   "vecchiaia"
+  ],
+  "prompt": "Un cappotto senza nessuno dentro che cammina con un bastone nella nebbia, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 88,
+  "scena": "Una pila altissima di libri con una casetta in cima",
+  "letture": [
+   "studio",
+   "isolamento",
+   "sicurezza"
+  ],
+  "prompt": "Una pila altissima di libri con una casetta in cima, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 89,
+  "scena": "Una mongolfiera cucita con vecchie fotografie sbiadite",
+  "letture": [
+   "ricordi",
+   "partenza",
+   "famiglia"
+  ],
+  "prompt": "Una mongolfiera cucita con vecchie fotografie sbiadite, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 90,
+  "scena": "Un pozzo di pietra nel cui fondo dorme un sole",
+  "letture": [
+   "desiderio",
+   "sera",
+   "profondità"
+  ],
+  "prompt": "Un pozzo di pietra nel cui fondo dorme un sole, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 91,
+  "scena": "Un bicchiere d'acqua con dentro un arcipelago di isolette",
+  "letture": [
+   "prospettiva",
+   "ottimismo",
+   "piccoli mondi"
+  ],
+  "prompt": "Un bicchiere d'acqua con dentro un arcipelago di isolette, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 92,
+  "scena": "Un rinoceronte che cammina delicatamente tra centinaia di bolle di sapone",
+  "letture": [
+   "goffaggine",
+   "attenzione",
+   "paradosso"
+  ],
+  "prompt": "Un rinoceronte che cammina delicatamente tra centinaia di bolle di sapone, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 93,
+  "scena": "Un palombaro seduto a leggere sul fondo del mare sotto un ombrellone",
+  "letture": [
+   "isolamento",
+   "vacanza",
+   "esplorazione"
+  ],
+  "prompt": "Un palombaro seduto a leggere sul fondo del mare sotto un ombrellone, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 94,
+  "scena": "Un seminatore che sparge piccole stelle in un campo appena arato",
+  "letture": [
+   "futuro",
+   "speranza",
+   "magia"
+  ],
+  "prompt": "Un seminatore che sparge piccole stelle in un campo appena arato, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 95,
+  "scena": "Un cancello di ferro battuto aperto su un cielo senza terra",
+  "letture": [
+   "libertà",
+   "ignoto",
+   "fine"
+  ],
+  "prompt": "Un cancello di ferro battuto aperto su un cielo senza terra, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 96,
+  "scena": "Una partita a scacchi tra un gufo e un pescatore su un molo di notte",
+  "letture": [
+   "strategia",
+   "saggezza",
+   "attesa"
+  ],
+  "prompt": "Una partita a scacchi tra un gufo e un pescatore su un molo di notte, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 97,
+  "scena": "Un nido fatto di spilli e fili colorati con dentro un uovo dorato",
+  "letture": [
+   "pericolo",
+   "tesoro",
+   "cura"
+  ],
+  "prompt": "Un nido fatto di spilli e fili colorati con dentro un uovo dorato, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 98,
+  "scena": "Un grande ventaglio che si apre come un sipario su un paesaggio marino",
+  "letture": [
+   "rivelazione",
+   "estate",
+   "spettacolo"
+  ],
+  "prompt": "Un grande ventaglio che si apre come un sipario su un paesaggio marino, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 99,
+  "scena": "Un grammofono la cui musica fa crescere un giardino",
+  "letture": [
+   "musica",
+   "ricordo",
+   "fertilità"
+  ],
+  "prompt": "Un grammofono la cui musica fa crescere un giardino, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ },
+ {
+  "id": 100,
+  "scena": "Un lampione che si china su una panchina vuota come per ascoltare",
+  "letture": [
+   "solitudine",
+   "conforto",
+   "curiosità"
+  ],
+  "prompt": "Un lampione che si china su una panchina vuota come per ascoltare, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+ }
+]

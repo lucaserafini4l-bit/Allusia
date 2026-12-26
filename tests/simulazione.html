@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allusia — partita simulata</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0b1020; color: #eee; }
+    #stato { padding: 6px 10px; white-space: pre-wrap; }
+    #host { width: 100%; height: 620px; border: 0; }
+    #telefoni { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; }
+    #telefoni iframe { width: 300px; height: 520px; border: 1px solid #446; }
+  </style>
+</head>
+<body>
+  <!-- Parametri: ?giocatori=3..8  &passo=ms  &fermo=1 (non gioca, apre soltanto) -->
+  <div id="stato">Avvio…</div>
+  <iframe id="host" title="Tabellone"></iframe>
+  <div id="telefoni"></div>
+  <script>
+    'use strict';
+    const parametri = new URLSearchParams(location.search);
+    const quanti = Math.min(8, Math.max(3, Number(parametri.get('giocatori')) || 3));
+    const passo = Number(parametri.get('passo')) || 250;
+    const stanza = 'SM' + String.fromCharCode(65 + Math.floor(Math.random() * 8)) + String.fromCharCode(65 + Math.floor(Math.random() * 8));
+    const nomi = ['Anna', 'Bruno', 'Carla', 'Dario', 'Elena', 'Fabio', 'Greta', 'Ivo'];
+    const esito = window.simulazione = { stanza, quanti, finita: false, errori: [], turni: 0, punti: null, vincitori: null, mosse: 0 };
+    const prefisso = 's' + Date.now().toString(36).slice(-5);
+
+    const host = document.getElementById('host');
+    host.src = '../index.html?stanza=' + stanza;
+    const telefoni = [];
+    function apriTelefoni() {
+      for (let i = 0; i < quanti; i++) {
+        const f = document.createElement('iframe');
+        f.title = 'Telefono ' + (i + 1);
+        f.src = `../gioca.html?stanza=${stanza}&posto=${prefisso}${i}`;
+        document.getElementById('telefoni').append(f);
+        telefoni.push(f);
+      }
+    }
+    host.addEventListener('load', () => setTimeout(apriTelefoni, 800), { once: true });
+
+    const q = (f, s) => f.contentDocument && f.contentDocument.querySelector(s);
+    const scrivi = (campo, valore) => { campo.value = valore; campo.dispatchEvent(new Event('input', { bubbles: true })); };
+
+    // Una sola mossa per telefono e per giro, come farebbe una persona.
+    function muovi(f, i) {
+      const doc = f.contentDocument;
+      if (!doc) return false;
+      const zoom = doc.querySelector('#zoom [data-azione="scegli"]');
+      if (zoom) { zoom.click(); return true; }
+      const nome = doc.querySelector('#nome');
+      if (nome) {
+        const entra = doc.querySelector('[data-azione="entra"]');
+        if (entra.disabled) return false;
+        scrivi(nome, nomi[i]);
+        entra.click();
+        return true;
+      }
+      const indizio = doc.querySelector('#indizio');
+      const conferma = doc.querySelector('[data-azione="conferma"]');
+      if (indizio) {
+        if (conferma.disabled) return false;
+        scrivi(indizio, 'Indizio di prova ' + (++esito.turni));
+        conferma.click();
+        return true;
+      }
+      if (conferma && !conferma.disabled) { conferma.click(); return true; }
+      const avanti = doc.querySelector('[data-azione="avanti"]:not([disabled])');
+      if (avanti) { avanti.click(); return true; }
+      const titolo = (doc.querySelector('#corpo h2, #corpo .turno') || {}).textContent || '';
+      const carte = [...doc.querySelectorAll('#corpo .griglia:not(.risultati) .carta')];
+      if (!carte.length) return false;
+      const corpo = doc.querySelector('#corpo').textContent;
+      const tocca = corpo.includes('Tocca la carta') || corpo.includes('Scegli la carta') || corpo.includes('Scegli due carte') || titolo.startsWith('Qual è');
+      if (!tocca) return false;
+      let libere = carte.filter((c) => !c.classList.contains('scelta') && !c.querySelector('.segno'));
+      if (!libere.length) return false;
+      libere[Math.floor(Math.random() * libere.length)].click();
+      return true;
+    }
+
+    let giri = 0;
+    const timer = setInterval(() => {
+      if (parametri.get('fermo') || telefoni.length < quanti) return;
+      giri++;
+      try {
+        const vistaHost = host.contentDocument;
+        const fase = vistaHost.body.dataset.fase;
+        const inStanza = vistaHost.querySelectorAll('#pannello .giocatori li').length;
+        if (fase === 'attesa') {
+          const inizia = vistaHost.querySelector('[data-azione="inizia"]');
+          if (inStanza === quanti && inizia && !inizia.disabled) inizia.click();
+          else telefoni.forEach(muovi);
+        } else if (fase === 'fine') {
+          clearInterval(timer);
+          esito.finita = true;
+          esito.punti = [...vistaHost.querySelectorAll('#pannello .giocatori li')].map((li) =>
+            li.querySelector('.nome').textContent + ':' + li.querySelector('.punti').textContent);
+          esito.vincitori = vistaHost.querySelector('.vittoria').textContent;
+        } else {
+          for (let i = 0; i < telefoni.length; i++) if (muovi(telefoni[i], i)) esito.mosse++;
+        }
+        document.getElementById('stato').textContent =
+          `Stanza ${stanza} · ${quanti} giocatori · fase ${fase} · turni ${esito.turni} · mosse ${esito.mosse}` +
+          (esito.finita ? ` · FINITA: ${esito.vincitori} [${esito.punti.join(', ')}]` : '');
+      } catch (e) {
+        esito.errori.push(String(e));
+      }
+    }, passo);
+  </script>
+</body>
+</html>

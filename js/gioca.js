@@ -1,0 +1,468 @@
+/* Allusia - la pagina del telefono: nome, mano, indizio, scelta e voto. */
+(function () {
+  'use strict';
+  const { el, immagine, mostraRegole, schermoAcceso } = Comune;
+  const $ = (id) => document.getElementById(id);
+
+  const parametri = new URLSearchParams(location.search);
+  // ?posto=2 separa le identità quando si prova con più giocatori nello stesso browser.
+  const posto = (parametri.get('posto') || '').replace(/\W/g, '').slice(0, 8);
+  const suffisso = posto ? '.' + posto : '';
+  const codice = Rete.normalizzaCodice(parametri.get('stanza'));
+
+  const memoria = {};
+  function leggi(chiave) {
+    try { return localStorage.getItem(chiave); } catch (e) { return memoria[chiave] || null; }
+  }
+  function scrivi(chiave, valore) {
+    try { localStorage.setItem(chiave, valore); } catch (e) { memoria[chiave] = valore; }
+  }
+
+  let segreto = leggi('allusia.segreto' + suffisso);
+  if (!/^[0-9a-f]{32}$/.test(segreto || '')) {
+    segreto = Rete.nuovoSegreto();
+    scrivi('allusia.segreto' + suffisso, segreto);
+  }
+  let nome = leggi('allusia.nome' + suffisso) || '';
+
+  let schermata = codice ? 'collego' : 'codice'; // codice | collego | nome | gioco | sostituito
+  let vista = null;
+  let selezione = [];
+  let bozza = '';
+  let errore = '';
+  let inviato = false;
+  let chiaveTurno = '';
+  let ultimaFirma = '';
+  let confermaUscita = false;
+  let staUscendo = false;
+
+  // --- Rete ---------------------------------------------------------------
+  let peer = null;
+  let connessione = null;
+  let giro = 0; // distingue gli eventi della connessione attuale da quelli vecchi
+  let attesa = null;
+  let tentativi = 0;
+  let ultimoSegnale = 0;
+
+  function statoRete(testo) {
+    $('rete').textContent = testo;
+    $('rete').hidden = !testo;
+  }
+
+  function chiudi() {
+    giro += 1;
+    if (peer) peer.destroy();
+    peer = null;
+    connessione = null;
+  }
+
+  function invia(messaggio) {
+    if (connessione && connessione.open) {
+      connessione.send(messaggio);
+      return true;
+    }
+    return false;
+  }
+
+  function collega() {
+    clearTimeout(attesa);
+    attesa = null;
+    chiudi();
+    const mio = giro;
+    const attuale = () => mio === giro;
+    peer = new Peer();
+    const scadenza = setTimeout(() => {
+      if (attuale() && !(connessione && connessione.open)) riprova();
+    }, 12000);
+    peer.on('open', () => {
+      if (!attuale()) return;
+      connessione = peer.connect(Rete.idStanza(codice), { reliable: true, serialization: 'json' });
+      connessione.on('open', () => {
+        if (!attuale()) return;
+        clearTimeout(scadenza);
+        tentativi = 0;
+        ultimoSegnale = Date.now();
+        statoRete('');
+        // Solo il segreto: chi è stato tolto dal tabellone non rientra senza volerlo.
+        invia({ t: 'entra', segreto, nome: '' });
+      });
+      connessione.on('data', (dati) => { if (attuale()) ricevi(dati); });
+      connessione.on('close', () => { if (attuale()) riprova(); });
+      connessione.on('error', () => { if (attuale()) riprova(); });
+    });
+    peer.on('error', (e) => {
+      if (!attuale()) return;
+      if (e.type === 'peer-unavailable') statoRete(`La stanza ${codice} non è aperta: controlla che il tabellone sia acceso. Riprovo…`);
+      riprova();
+    });
+  }
+
+  function riprova() {
+    if (attesa || schermata === 'sostituito') return;
+    if ($('rete').hidden) statoRete('Collegamento perso. Riprovo…');
+    tentativi += 1;
+    attesa = setTimeout(collega, Math.min(1000 * tentativi, 5000));
+  }
+
+  function ricevi(dati) {
+    if (!dati || typeof dati !== 'object') return;
+    ultimoSegnale = Date.now();
+    if (dati.t === 'pong') {
+      statoRete('');
+      return;
+    }
+    if (dati.t === 'stato') {
+      vista = dati.vista;
+      schermata = 'gioco';
+      errore = '';
+      inviato = false;
+      const chiave = vista.turno + ':' + vista.fase;
+      if (chiave !== chiaveTurno) {
+        chiaveTurno = chiave;
+        selezione = [];
+        chiudiZoom();
+        if (vista.fase === 'indizio') bozza = '';
+      }
+    } else if (dati.t === 'chiediNome') {
+      vista = null;
+      schermata = 'nome';
+      errore = dati.errore || '';
+      inviato = false;
+    } else if (dati.t === 'errore') {
+      inviato = false;
+      avviso(dati.testo);
+    } else if (dati.t === 'rimosso') {
+      vista = null;
+      schermata = 'nome';
+      errore = staUscendo ? 'Sei uscito dalla partita. Puoi rientrare quando vuoi.' : 'Il tabellone ti ha tolto dalla partita. Puoi rientrare.';
+      staUscendo = false;
+      chiudiZoom();
+    } else if (dati.t === 'sostituito') {
+      schermata = 'sostituito';
+      chiudiZoom();
+      chiudi();
+      statoRete('');
+    }
+    disegna();
+  }
+
+  // --- Azioni -------------------------------------------------------------
+  function mossa(messaggio) {
+    if (!invia(messaggio)) {
+      avviso('Non sei collegato: aspetta un attimo e riprova.');
+      riprova();
+      return;
+    }
+    inviato = true;
+    disegna();
+    // Se la risposta non arriva, i pulsanti tornano disponibili.
+    setTimeout(() => { if (inviato) { inviato = false; disegna(); } }, 5000);
+  }
+
+  function avviso(testo) {
+    const nota = el('div', { class: 'avviso', role: 'alert' }, testo);
+    document.body.append(nota);
+    setTimeout(() => nota.remove(), 3500);
+  }
+
+  // --- Carta ingrandita ---------------------------------------------------
+  function chiudiZoom() {
+    const velo = $('zoom');
+    if (velo) velo.remove();
+  }
+
+  function zoom(id, azione) {
+    chiudiZoom();
+    const velo = el('div', { id: 'zoom', class: 'velo', onclick: (e) => { if (e.target === velo) chiudiZoom(); } },
+      el('div', { class: 'zoom' },
+        immagine(id),
+        el('div', { class: 'riga' },
+          el('button', { class: 'bottone secondario', type: 'button', 'data-azione': 'chiudi', onclick: chiudiZoom }, 'Indietro'),
+          azione ? el('button', {
+            class: 'bottone', type: 'button', 'data-azione': 'scegli',
+            onclick: () => { chiudiZoom(); azione.fai(); }
+          }, azione.testo) : null)));
+    document.body.append(velo);
+  }
+
+  function griglia(carte, opzioni = {}) {
+    const { azione, scelte = [], segni = () => null } = opzioni;
+    return el('div', { class: 'griglia' }, carte.map((id, i) => el('button', {
+      type: 'button',
+      class: 'carta' + (scelte.includes(id) ? ' scelta' : ''),
+      'data-carta': id,
+      onclick: () => zoom(id, azione ? azione(id) : null)
+    }, immagine(id, 'Carta ' + (i + 1)), segni(id))));
+  }
+
+  // --- Schermate ----------------------------------------------------------
+  const giocatore = (n) => vista.giocatori.find((g) => g.n === n) || { nome: '—', colore: '#888' };
+  const etichetta = (n) => el('span', { class: 'etichetta', stile: `--colore:${giocatore(n).colore}` }, giocatore(n).nome);
+  const citazione = () => el('blockquote', { class: 'indizio' }, vista.indizio);
+
+  function classifica() {
+    const ordinati = [...vista.giocatori].sort((a, b) => b.punti - a.punti || a.n - b.n);
+    return el('ul', { class: 'classifica' }, ordinati.map((g) => el('li', { class: g.n === vista.tu.n ? 'io' : '' },
+      el('span', { class: 'pallino', stile: `background:${g.colore}` }, Array.from(g.nome)[0].toLocaleUpperCase('it')),
+      el('span', { class: 'nome' }, g.nome),
+      el('span', { class: 'stato' }, g.fatto ? '✓' : (g.connesso ? '' : 'scollegato')),
+      el('strong', null, g.punti))));
+  }
+
+  function schermataCodice() {
+    const campo = el('input', {
+      id: 'codiceStanza', maxlength: 4, autocomplete: 'off', autocapitalize: 'characters',
+      spellcheck: 'false', placeholder: 'ABCD', 'aria-label': 'Codice stanza'
+    });
+    return [
+      el('h2', null, 'Codice stanza'),
+      el('p', null, 'Sono le 4 lettere scritte sul tabellone.'),
+      el('form', {
+        onsubmit: (e) => {
+          e.preventDefault();
+          const scelto = Rete.normalizzaCodice(campo.value);
+          if (!scelto) { avviso('Servono 4 lettere'); return; }
+          const url = new URL(location.href);
+          url.searchParams.set('stanza', scelto);
+          location.href = url.href;
+        }
+      }, campo, el('button', { class: 'bottone grande', type: 'submit' }, 'Avanti'))
+    ];
+  }
+
+  function schermataNome() {
+    const campo = el('input', { id: 'nome', maxlength: Regole.MAX_NOME, autocomplete: 'nickname', placeholder: 'Il tuo nome', 'aria-label': 'Il tuo nome' });
+    campo.value = nome;
+    campo.addEventListener('input', () => { nome = campo.value; });
+    return [
+      el('h2', null, 'Entra in partita'),
+      errore ? el('p', { class: 'errore' }, errore) : null,
+      el('form', {
+        onsubmit: (e) => {
+          e.preventDefault();
+          nome = Regole.pulisci(campo.value, Regole.MAX_NOME);
+          if (!nome) { avviso('Scrivi il tuo nome'); return; }
+          scrivi('allusia.nome' + suffisso, nome);
+          mossa({ t: 'entra', segreto, nome });
+        }
+      }, campo, el('button', { class: 'bottone grande', type: 'submit', 'data-azione': 'entra', disabled: inviato }, 'Entra'))
+    ];
+  }
+
+  function faseAttesa() {
+    const capo = vista.capo === vista.tu.n;
+    const abbastanza = vista.giocatori.length >= Regole.MIN_GIOCATORI;
+    return [
+      el('h2', null, vista.inPausa ? 'Partita in pausa' : 'Sei dentro!'),
+      el('p', null, abbastanza ? 'Quando ci siete tutti si parte.' : 'Aspettiamo almeno 3 giocatori…'),
+      classifica(),
+      capo && abbastanza ? el('button', { class: 'bottone grande', type: 'button', 'data-azione': 'inizia', disabled: inviato, onclick: () => mossa({ t: 'inizia' }) },
+        vista.inPausa ? 'Riprendi la partita' : 'Inizia la partita') : null
+    ];
+  }
+
+  function faseIndizio() {
+    const tu = vista.tu;
+    if (vista.narratore !== tu.n) {
+      return [
+        el('h2', null, etichetta(vista.narratore), ' sta pensando all’indizio…'),
+        el('p', { class: 'sommesso' }, 'Intanto guarda le tue carte.'),
+        griglia(tu.mano)
+      ];
+    }
+    if (!selezione.length) {
+      return [
+        el('h2', null, 'Sei il Narratore!'),
+        el('p', null, 'Tocca la carta su cui vuoi dare l’indizio.'),
+        griglia(tu.mano, { azione: (id) => ({ testo: 'Scelgo questa', fai: () => { selezione = [id]; disegna(); } }) })
+      ];
+    }
+    const campo = el('input', { id: 'indizio', maxlength: Regole.MAX_INDIZIO, autocomplete: 'off', placeholder: 'Il tuo indizio', 'aria-label': 'Indizio' });
+    campo.value = bozza;
+    campo.addEventListener('input', () => { bozza = campo.value; });
+    return [
+      el('h2', null, 'Scrivi l’indizio'),
+      el('div', { class: 'anteprima' }, immagine(selezione[0])),
+      el('form', {
+        onsubmit: (e) => {
+          e.preventDefault();
+          if (!campo.value.trim()) { avviso('Scrivi un indizio'); return; }
+          mossa({ t: 'indizio', carta: selezione[0], testo: campo.value });
+        }
+      }, campo,
+        el('button', { class: 'bottone grande', type: 'submit', 'data-azione': 'conferma', disabled: inviato }, 'Dai l’indizio'),
+        el('button', { class: 'bottone secondario', type: 'button', onclick: () => { selezione = []; disegna(); } }, 'Cambia carta'))
+    ];
+  }
+
+  function faseScelta() {
+    const tu = vista.tu;
+    if (vista.narratore === tu.n) {
+      return [el('h2', null, 'Il tuo indizio'), citazione(), el('p', null, 'Gli altri stanno scegliendo…'), griglia(tu.giocate), classifica()];
+    }
+    if (tu.giocate.length) {
+      return [el('h2', null, 'Carta giocata ✓'), citazione(), griglia(tu.giocate), el('p', null, 'Aspettiamo gli altri…'), classifica()];
+    }
+    const quante = vista.daGiocare;
+    const commuta = (id) => () => {
+      if (selezione.includes(id)) selezione = selezione.filter((c) => c !== id);
+      else if (quante === 1) selezione = [id];
+      else if (selezione.length < quante) selezione = [...selezione, id];
+      else selezione = [selezione[1], id];
+      disegna();
+    };
+    return [
+      el('p', { class: 'turno' }, 'Indizio di ', etichetta(vista.narratore)),
+      citazione(),
+      el('p', null, quante === 2 ? 'Scegli due carte che gli somigliano.' : 'Scegli la carta che gli somiglia di più.'),
+      griglia(tu.mano, {
+        scelte: selezione,
+        azione: (id) => ({ testo: selezione.includes(id) ? 'Togli' : 'Scelgo questa', fai: commuta(id) })
+      }),
+      el('div', { class: 'barra' },
+        el('button', {
+          class: 'bottone grande', type: 'button', 'data-azione': 'conferma',
+          disabled: inviato || selezione.length !== quante,
+          onclick: () => mossa({ t: 'gioca', carte: selezione })
+        }, quante === 2 ? `Gioca le carte (${selezione.length}/2)` : 'Gioca la carta'))
+    ];
+  }
+
+  function faseVoto() {
+    const tu = vista.tu;
+    const segni = (id) => (tu.giocate.includes(id) ? el('span', { class: 'segno' }, 'tua') : (tu.voto === id ? el('span', { class: 'segno voto' }, 'votata') : null));
+    if (vista.narratore === tu.n) {
+      return [el('h2', null, 'Stanno votando…'), citazione(), griglia(vista.tavolo, { segni }), classifica()];
+    }
+    if (tu.voto !== null) {
+      return [el('h2', null, 'Voto registrato ✓'), citazione(), griglia(vista.tavolo, { segni, scelte: [tu.voto] }), classifica()];
+    }
+    return [
+      el('p', { class: 'turno' }, 'Qual è la carta di ', etichetta(vista.narratore), '?'),
+      citazione(),
+      griglia(vista.tavolo, {
+        segni,
+        azione: (id) => (tu.giocate.includes(id) ? null : { testo: 'Voto questa', fai: () => mossa({ t: 'voto', carta: id }) })
+      })
+    ];
+  }
+
+  function faseRisultati() {
+    const tu = vista.tu;
+    const esito = vista.esito;
+    const finale = vista.fase === 'fine';
+    const presente = (n) => vista.giocatori.some((g) => g.n === n);
+    const guadagno = esito && esito.punti[tu.n] !== undefined ? esito.punti[tu.n] : 0;
+    const vincitori = vista.vincitori.map((n) => giocatore(n).nome);
+    const puoAvanzare = vista.narratore === tu.n || vista.capo === tu.n;
+    return [
+      finale
+        ? el('h2', { class: 'vittoria' }, vista.vincitori.includes(tu.n) ? 'Hai vinto! 🎉' : !vincitori.length ? 'Partita finita!' : (vincitori.length > 1 ? 'Vincono ' : 'Vince ') + vincitori.join(' e '))
+        : el('h2', null, `+${guadagno} ${guadagno === 1 ? 'punto' : 'punti'}`),
+      citazione(),
+      !finale && puoAvanzare ? el('button', {
+        class: 'bottone grande', type: 'button', 'data-azione': 'avanti', disabled: inviato,
+        onclick: () => mossa({ t: 'avanti', turno: vista.turno })
+      }, 'Prossimo turno') : null,
+      finale && vista.capo === tu.n ? el('button', {
+        class: 'bottone grande', type: 'button', 'data-azione': 'ricomincia', disabled: inviato,
+        onclick: () => mossa({ t: 'ricomincia' })
+      }, 'Nuova partita') : null,
+      classifica(),
+      esito ? el('div', { class: 'griglia risultati' }, vista.tavolo.map((id) => {
+        const vera = esito.cartaNarratore === id;
+        const votanti = Object.keys(esito.voti).map(Number).filter((n) => esito.voti[n] === id && presente(n));
+        const proprietario = esito.proprietari[id];
+        return el('figure', { class: vera ? 'vera' : '' },
+          el('button', { type: 'button', class: 'carta', onclick: () => zoom(id) }, immagine(id)),
+          el('figcaption', null,
+            proprietario !== undefined && presente(proprietario) ? el('div', null, vera ? '★ ' : '', etichetta(proprietario)) : null,
+            el('div', { class: 'voti' }, votanti.map(etichetta))));
+      })) : null
+    ];
+  }
+
+  function contenuto() {
+    if (schermata === 'codice') return schermataCodice();
+    if (schermata === 'sostituito') {
+      return [
+        el('h2', null, 'Aperto altrove'),
+        el('p', null, 'Stai giocando da un’altra finestra con la stessa mano.'),
+        el('button', { class: 'bottone grande', type: 'button', onclick: () => { schermata = 'collego'; disegna(); collega(); } }, 'Gioca da qui')
+      ];
+    }
+    if (schermata === 'nome') return schermataNome();
+    if (schermata === 'collego' || !vista) {
+      return [
+        el('h2', null, 'Mi collego…'),
+        el('p', { class: 'sommesso' }, 'Stanza ' + codice),
+        el('p', null, el('a', { class: 'bottone secondario', href: 'gioca.html' + (posto ? '?posto=' + posto : '') }, 'Cambia codice'))
+      ];
+    }
+    if (!vista.tu.inGioco && vista.fase !== 'attesa' && vista.fase !== 'fine') {
+      return [el('h2', null, 'Ci sei!'), el('p', null, 'Entri in gioco dal prossimo turno.'), classifica()];
+    }
+    if (vista.fase === 'attesa') return faseAttesa();
+    if (vista.fase === 'indizio') return faseIndizio();
+    if (vista.fase === 'scelta') return faseScelta();
+    if (vista.fase === 'voto') return faseVoto();
+    return faseRisultati();
+  }
+
+  function intestazione() {
+    const io = schermata === 'gioco' && vista ? vista.giocatori.find((g) => g.n === vista.tu.n) : null;
+    $('chi').replaceChildren(...(io ? [
+      el('span', { class: 'pallino', stile: `background:${io.colore}` }, Array.from(io.nome)[0].toLocaleUpperCase('it')),
+      el('strong', null, io.nome),
+      el('span', { class: 'punti' }, io.punti + ' pt')
+    ] : [el('strong', { class: 'logo' }, 'Allusia')]));
+    $('codice').textContent = codice ? 'Stanza ' + codice : '';
+    $('uscita').hidden = !io;
+    $('uscita').textContent = confermaUscita ? 'Tocca ancora per uscire' : 'Esci dalla partita';
+  }
+
+  function disegna() {
+    intestazione();
+    // Si ridisegna solo se cambia qualcosa di visibile, così il campo di testo non perde il cursore.
+    const scrivendo = schermata === 'gioco' && vista && vista.fase === 'indizio' && vista.narratore === vista.tu.n;
+    const firma = JSON.stringify(scrivendo
+      ? [schermata, vista.turno, vista.tu.mano, selezione, inviato]
+      : [schermata, errore, inviato, selezione, vista]);
+    if (firma === ultimaFirma) return;
+    ultimaFirma = firma;
+    $('corpo').replaceChildren(...contenuto().filter(Boolean));
+  }
+
+  $('btnRegole').addEventListener('click', mostraRegole);
+  $('uscita').addEventListener('click', () => {
+    if (!confermaUscita) {
+      confermaUscita = true;
+      intestazione();
+      setTimeout(() => { confermaUscita = false; intestazione(); }, 3000);
+      return;
+    }
+    confermaUscita = false;
+    staUscendo = true;
+    mossa({ t: 'esci' });
+  });
+
+  disegna();
+  if (codice) {
+    collega();
+    setInterval(() => {
+      if (schermata === 'sostituito' || !connessione || !connessione.open) return;
+      if (Date.now() - ultimoSegnale > 15000) riprova();
+      else invia({ t: 'ping' });
+    }, 4000);
+    // Telefono sbloccato o rete tornata: si verifica subito il collegamento.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible' || schermata === 'sostituito') return;
+      if (!connessione || !connessione.open) { tentativi = 0; collega(); return; }
+      const prima = Date.now();
+      invia({ t: 'ping' });
+      setTimeout(() => { if (ultimoSegnale < prima && schermata !== 'sostituito') collega(); }, 3000);
+    });
+    window.addEventListener('online', () => { if (schermata !== 'sostituito') collega(); });
+  }
+  schermoAcceso();
+})();

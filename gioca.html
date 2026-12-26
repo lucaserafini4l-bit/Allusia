@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a3a">
+  <title>Allusia — gioca</title>
+  <link rel="icon" href="assets/icona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/stile.css">
+</head>
+<body class="telefono">
+  <header class="testata">
+    <div class="chi" id="chi"></div>
+    <span class="stanza" id="codice"></span>
+    <button type="button" class="voce" id="btnRegole">Regole</button>
+  </header>
+  <p class="rete" id="rete" role="status" hidden></p>
+  <main id="corpo" class="corpo"></main>
+  <footer><button type="button" class="voce" id="uscita" hidden>Esci dalla partita</button></footer>
+  <noscript><p class="avviso">Per giocare serve JavaScript.</p></noscript>
+
+  <script src="vendor/peerjs/peerjs.min.js"></script>
+  <script src="js/regole.js"></script>
+  <script src="js/rete.js"></script>
+  <script src="js/comune.js"></script>
+  <script src="js/gioca.js"></script>
+</body>
+</html>

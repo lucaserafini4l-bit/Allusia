@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allusia — il tabellone</title>
+  <meta name="description" content="Allusia, gioco di carte a indizi per 3-8 giocatori: tabellone sullo schermo, carte sul telefono.">
+  <link rel="icon" href="assets/icona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/stile.css">
+</head>
+<body class="schermo">
+  <header class="testata">
+    <h1 class="logo">Allusia</h1>
+    <p class="stanza">Stanza <strong id="codice">····</strong></p>
+    <p class="rete" id="rete">Apro la stanza…</p>
+    <nav>
+      <button type="button" class="voce" id="btnRegole">Regole</button>
+      <button type="button" class="voce" id="btnIntero">Schermo intero</button>
+      <button type="button" class="voce" id="btnAzzera">Azzera punti</button>
+      <button type="button" class="voce" id="btnStanza">Nuova stanza</button>
+    </nav>
+  </header>
+  <main class="sala">
+    <section class="plancia" id="plancia" aria-label="Tabellone"></section>
+    <section class="pannello" id="pannello" aria-live="polite"></section>
+  </main>
+  <noscript><p class="avviso">Per giocare serve JavaScript.</p></noscript>
+
+  <script src="vendor/peerjs/peerjs.min.js"></script>
+  <script src="vendor/qrcode-generator/qrcode.js"></script>
+  <script src="js/regole.js"></script>
+  <script src="js/rete.js"></script>
+  <script src="js/sala.js"></script>
+  <script src="js/comune.js"></script>
+  <script src="js/tabellone.js"></script>
+  <script src="js/host.js"></script>
+</body>
+</html>
