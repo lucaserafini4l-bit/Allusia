@@ -36,6 +36,10 @@
   let confermaUscita = false;
   let staUscendo = false;
 
+  // La pagina vecchia rimasta in cache può non avere ancora la chat.
+  const chat = typeof Chat !== 'undefined' && $('btnChat')
+    ? Chat.crea($('btnChat'), (testo) => invia({ t: 'chat', testo })) : null;
+
   // --- Rete ---------------------------------------------------------------
   let peer = null;
   let connessione = null;
@@ -112,7 +116,10 @@
       return;
     }
     if (dati.t === 'stato') {
-      vista = dati.vista;
+      // La chat si aggiorna a parte: un messaggio non deve ridisegnare la mano.
+      const { chat: messaggi, ...resto } = dati.vista;
+      vista = resto;
+      if (chat) chat.aggiorna(messaggi, vista.tu.n);
       schermata = 'gioco';
       errore = '';
       inviato = false;
@@ -124,6 +131,7 @@
         if (vista.fase === 'indizio') bozza = '';
       }
     } else if (dati.t === 'chiediNome') {
+      if (chat) chat.nascondi();
       vista = null;
       schermata = 'nome';
       errore = dati.errore || '';
@@ -132,12 +140,14 @@
       inviato = false;
       avviso(dati.testo);
     } else if (dati.t === 'rimosso') {
+      if (chat) chat.nascondi();
       vista = null;
       schermata = 'nome';
       errore = staUscendo ? 'Sei uscito dalla partita. Puoi rientrare quando vuoi.' : 'Il tabellone ti ha tolto dalla partita. Puoi rientrare.';
       staUscendo = false;
       chiudiZoom();
     } else if (dati.t === 'sostituito') {
+      if (chat) chat.nascondi();
       schermata = 'sostituito';
       chiudiZoom();
       chiudi();
