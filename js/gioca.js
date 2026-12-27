@@ -40,6 +40,8 @@
   const chat = typeof Chat !== 'undefined' && $('btnChat')
     ? Chat.crea($('btnChat'), (testo) => invia({ t: 'chat', testo })) : null;
 
+  const cronometro = typeof Cronometro !== 'undefined' && $('timer') ? Cronometro.crea($('timer')) : null;
+
   // --- Rete ---------------------------------------------------------------
   let peer = null;
   let connessione = null;
@@ -117,7 +119,8 @@
     }
     if (dati.t === 'stato') {
       // La chat si aggiorna a parte: un messaggio non deve ridisegnare la mano.
-      const { chat: messaggi, ...resto } = dati.vista;
+      const { chat: messaggi, timer, ...resto } = dati.vista;
+      if (cronometro) cronometro.aggiorna(timer);
       vista = resto;
       if (chat) chat.aggiorna(messaggi, vista.tu.n);
       schermata = 'gioco';
@@ -131,6 +134,7 @@
         if (vista.fase === 'indizio') bozza = '';
       }
     } else if (dati.t === 'chiediNome') {
+      if (cronometro) cronometro.aggiorna(null);
       if (chat) chat.nascondi();
       vista = null;
       schermata = 'nome';
@@ -140,6 +144,7 @@
       inviato = false;
       avviso(dati.testo);
     } else if (dati.t === 'rimosso') {
+      if (cronometro) cronometro.aggiorna(null);
       if (chat) chat.nascondi();
       vista = null;
       schermata = 'nome';
@@ -147,6 +152,7 @@
       staUscendo = false;
       chiudiZoom();
     } else if (dati.t === 'sostituito') {
+      if (cronometro) cronometro.aggiorna(null);
       if (chat) chat.nascondi();
       schermata = 'sostituito';
       chiudiZoom();

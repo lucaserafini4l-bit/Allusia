@@ -31,6 +31,10 @@ Per usare un codice scelto da te, apri `…/Allusia/?stanza=ABCD` (4 lettere).
   - in più, chi non è Narratore prende 1 punto per ogni voto alle proprie carte (massimo 3).
 - **Fine:** si ripesca, il ruolo ruota, gli scarti si rimescolano. A 30 punti la partita finisce; in caso di parità ci sono più vincitori.
 
+## Timer
+
+Indizio, scelta e voto hanno un conto alla rovescia di 30 secondi. Allo scadere compare «Tempo!», ma nessuna carta viene giocata al posto vostro.
+
 ## Chat
 
 Il pulsante **💬 Chat** in alto è disponibile in ogni momento: si scrive dal telefono, il tabellone mostra i messaggi. Tutti vedono tutto; restano gli ultimi 50.

@@ -65,3 +65,46 @@ test('chat nelle pagine: il messaggio di un telefono arriva a tabellone e altri,
   assert.equal(schermo.perId('chatTesto'), null);
   assert.deepEqual(mondo.errori, []);
 });
+
+test('timer: 30 secondi a fase, riparte al cambio, assente in attesa e risultati', () => {
+  let ora = 5000;
+  const s = new Sala({ stanza: 'TMPO', ora: () => ora });
+  assert.equal(s.vista().timer, null);
+  for (const [i, c] of ['a', 'b', 'c'].entries()) {
+    s.ricevi({ send() {}, close() {} }, { t: 'entra', segreto: c.repeat(32), nome: 'G' + i });
+  }
+  s.inizia();
+  assert.equal(s.vista().timer.resta, 30000);
+  ora += 12000;
+  assert.equal(s.vista().timer.resta, 18000);
+  ora += 60000;
+  assert.equal(s.vista().timer.resta, 0);
+  assert.equal(s.vista().fase, 'indizio', 'allo scadere non si muove nulla');
+  s.stato.fase = 'scelta';
+  assert.equal(s.vista().timer.resta, 30000);
+  s.stato.fase = 'risultati';
+  assert.equal(s.vista().timer, null);
+});
+
+test('timer nelle pagine: scorre su tabellone e telefono fino a «Tempo!»', () => {
+  const mondo = new Mondo();
+  const schermo = mondo.apri('index.html', SITO + '?stanza=TMPO');
+  mondo.avanza(100);
+  const telefoni = ['Anna', 'Bruno', 'Carla'].map((nome) => {
+    const t = mondo.apri('gioca.html', SITO + 'gioca.html?stanza=TMPO');
+    mondo.avanza(200);
+    t.scrivi(t.perId('nome'), nome);
+    t.azione('entra').click();
+    mondo.avanza(200);
+    return t;
+  });
+  schermo.azione('inizia').click();
+  mondo.avanza(1100);
+  assert.match(schermo.perId('timer').textContent, /⏱ (28|29)/);
+  mondo.avanza(10000);
+  assert.match(telefoni[1].perId('timer').textContent, /⏱ (18|19)/);
+  mondo.avanza(25000);
+  assert.equal(schermo.perId('timer').textContent, '⏱ Tempo!');
+  assert.equal(telefoni[1].perId('timer').textContent, '⏱ Tempo!');
+  assert.deepEqual(mondo.errori, []);
+});

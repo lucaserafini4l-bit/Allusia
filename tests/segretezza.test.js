@@ -34,7 +34,7 @@ function carteCitate(valore, percorso = '', trovate = []) {
 }
 
 const CAMPI_VISTA = ['fase', 'inPausa', 'turno', 'narratore', 'daGiocare', 'indizio', 'giocatori',
-  'carteCoperte', 'tavolo', 'esito', 'vincitori', 'stanza', 'capo', 'tu', 'chat'];
+  'carteCoperte', 'tavolo', 'esito', 'vincitori', 'stanza', 'capo', 'tu', 'chat', 'timer'];
 const CAMPI_CHAT = ['id', 'n', 'nome', 'colore', 'testo'];
 const CAMPI_GIOCATORE = ['n', 'nome', 'colore', 'punti', 'inGioco', 'fatto', 'connesso'];
 const CAMPI_TU = ['n', 'nome', 'mano', 'giocate', 'voto', 'inGioco'];

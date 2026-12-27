@@ -338,3 +338,11 @@ body[data-fase="voto"] .sala, body[data-fase="risultati"] .sala, body[data-fase=
   pointer-events: none;
 }
 .chat-anteprima li { list-style: none; }
+
+/* --- Timer --------------------------------------------------------------- */
+.timer { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--crema); }
+.timer[hidden] { display: none; }
+.timer.quasi { color: var(--ocra); }
+.timer.scaduto { color: #ff8a70; }
+.schermo .timer { font-size: 1.6rem; margin-left: auto; }
+@media (max-width: 420px) { .telefono .testata .timer:not([hidden]) ~ .voce { padding: 5px 9px; } .telefono .testata .stanza { display: none; } }

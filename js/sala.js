@@ -8,6 +8,8 @@
 
   const SILENZIO_MASSIMO = 16000;
 
+  const TEMPO_FASE = 30000; // ms per indizio, scelta e voto
+  const FASI_A_TEMPO = ['indizio', 'scelta', 'voto'];
   const CHAT_MASSIMI = 50; // messaggi conservati
   const CHAT_TESTO = 200;
   const CHAT_PAUSA = 700; // ms tra due messaggi dello stesso giocatore
@@ -32,6 +34,7 @@
       this.connessioni = new Map(); // connessione -> { n, visto, muta }
       this.chat = salvata && Array.isArray(salvata.chat) ? salvata.chat : [];
       this.ultimoScritto = new Map(); // numero giocatore -> istante
+      this.scadenza = { chiave: '', fine: 0 };
     }
 
     serializza() {
@@ -59,8 +62,21 @@
       vista.stanza = this.stanza;
       vista.capo = this.capo();
       vista.chat = this.chat;
+      vista.timer = this.timer();
       vista.giocatori.forEach((g) => { g.connesso = collegati.has(g.n); });
       return vista;
+    }
+
+    // Il tempo riparte a ogni cambio di fase (e se si ricarica il tabellone).
+    timer() {
+      const { fase, turno } = this.stato;
+      if (!FASI_A_TEMPO.includes(fase)) {
+        this.scadenza = { chiave: '', fine: 0 };
+        return null;
+      }
+      const chiave = turno + ':' + fase;
+      if (this.scadenza.chiave !== chiave) this.scadenza = { chiave, fine: this.ora() + TEMPO_FASE };
+      return { chiave, resta: Math.max(0, this.scadenza.fine - this.ora()) };
     }
 
     vista() {
