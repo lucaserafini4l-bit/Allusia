@@ -43,6 +43,8 @@
 
   $('codice').textContent = codice;
   const tabellone = Tabellone.crea($('plancia'));
+  const chat = typeof Chat !== 'undefined' && $('btnChat') ? Chat.crea($('btnChat')) : null;
+  const cronometro = typeof Cronometro !== 'undefined' && $('timer') ? Cronometro.crea($('timer')) : null;
   let daConfermare = null; // azione distruttiva in attesa del secondo tocco
   let timerConferma = null;
 
@@ -219,6 +221,8 @@
     const v = sala.vista();
     document.body.dataset.fase = v.fase;
     tabellone.aggiorna(v.giocatori);
+    if (chat) chat.aggiorna(v.chat);
+    if (cronometro) cronometro.aggiorna(v.timer);
     $('pannello').replaceChildren(...contenuto(v).filter(Boolean));
     $('btnAzzera').textContent = daConfermare === 'azzera' ? 'Confermi?' : 'Azzera punti';
     $('btnStanza').textContent = daConfermare === 'stanza' ? 'Confermi?' : 'Nuova stanza';

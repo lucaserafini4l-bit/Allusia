@@ -8,6 +8,12 @@
 
   const SILENZIO_MASSIMO = 16000;
 
+  const TEMPO_FASE = 30000; // ms per indizio, scelta e voto
+  const FASI_A_TEMPO = ['indizio', 'scelta', 'voto'];
+  const CHAT_MASSIMI = 50; // messaggi conservati
+  const CHAT_TESTO = 200;
+  const CHAT_PAUSA = 700; // ms tra due messaggi dello stesso giocatore
+
   function manda(connessione, messaggio) {
     try {
       connessione.send(messaggio);
@@ -26,10 +32,13 @@
       this.stato = salvata ? salvata.stato : Regole.nuovaPartita();
       this.segreti = salvata ? salvata.segreti : {}; // segreto del telefono -> numero giocatore
       this.connessioni = new Map(); // connessione -> { n, visto, muta }
+      this.chat = salvata && Array.isArray(salvata.chat) ? salvata.chat : [];
+      this.ultimoScritto = new Map(); // numero giocatore -> istante
+      this.scadenza = { chiave: '', fine: 0 };
     }
 
     serializza() {
-      return { versione: 1, stanza: this.stanza, stato: this.stato, segreti: this.segreti };
+      return { versione: 1, stanza: this.stanza, stato: this.stato, segreti: this.segreti, chat: this.chat };
     }
 
     connessi() {
@@ -52,8 +61,22 @@
       const collegati = this.connessi();
       vista.stanza = this.stanza;
       vista.capo = this.capo();
+      vista.chat = this.chat;
+      vista.timer = this.timer();
       vista.giocatori.forEach((g) => { g.connesso = collegati.has(g.n); });
       return vista;
+    }
+
+    // Il tempo riparte a ogni cambio di fase (e se si ricarica il tabellone).
+    timer() {
+      const { fase, turno } = this.stato;
+      if (!FASI_A_TEMPO.includes(fase)) {
+        this.scadenza = { chiave: '', fine: 0 };
+        return null;
+      }
+      const chiave = turno + ':' + fase;
+      if (this.scadenza.chiave !== chiave) this.scadenza = { chiave, fine: this.ora() + TEMPO_FASE };
+      return { chiave, resta: Math.max(0, this.scadenza.fine - this.ora()) };
     }
 
     vista() {
@@ -150,6 +173,9 @@
           soloCapo();
           Regole.ricomincia(s);
           break;
+        case 'chat':
+          if (!this.scrivi(n, messaggio.testo)) return;
+          break;
         case 'esci':
           this.rimuovi(n);
           return;
@@ -157,6 +183,18 @@
           return;
       }
       this.aggiorna();
+    }
+
+    // Nome e colore restano nel messaggio anche se poi il giocatore se ne va.
+    scrivi(n, grezzo) {
+      const testo = typeof grezzo === 'string' ? Regole.pulisci(grezzo, CHAT_TESTO) : '';
+      const adesso = this.ora();
+      if (!testo || adesso - (this.ultimoScritto.get(n) || 0) < CHAT_PAUSA) return false;
+      this.ultimoScritto.set(n, adesso);
+      const g = this.stato.giocatori.find((x) => x.n === n);
+      const id = this.chat.length ? this.chat[this.chat.length - 1].id + 1 : 1;
+      this.chat = [...this.chat, { id, n, nome: g.nome, colore: g.colore, testo }].slice(-CHAT_MASSIMI);
+      return true;
     }
 
     entra(connessione, voce, messaggio) {

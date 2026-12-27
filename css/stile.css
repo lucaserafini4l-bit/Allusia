@@ -292,3 +292,57 @@ body[data-fase="voto"] .sala, body[data-fase="risultati"] .sala, body[data-fase=
 @media (prefers-reduced-motion: reduce) {
   .pedina { transition: none; }
 }
+
+/* --- Chat ---------------------------------------------------------------- */
+.voce[hidden] { display: none; }
+.voce.nuovi { background: var(--ocra); border-color: var(--ocra); color: var(--notte); font-weight: 800; }
+.chat {
+  position: fixed;
+  z-index: 25;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid var(--crema);
+  border-radius: 14px;
+  background: var(--notte);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+.telefono .chat { top: 0; left: 0; right: 0; bottom: auto; width: auto; height: 70vh; height: 60dvh; border-radius: 0 0 14px 14px; }
+.chat-testa { display: flex; justify-content: space-between; align-items: center; }
+.chat-elenco { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+.chat-elenco li { padding: 4px 0; overflow-wrap: anywhere; }
+.chat-elenco .mio { text-align: right; }
+.chat-elenco .vuota { color: var(--sommesso); }
+.chat form { display: flex; gap: 8px; }
+.chat form input { flex: 1; min-width: 0; }
+.chat-anteprima {
+  position: fixed;
+  z-index: 24;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92vw;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--notte);
+  border: 2px solid var(--crema);
+  color: var(--testo);
+  list-style: none;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.chat-anteprima li { list-style: none; }
+
+/* --- Timer --------------------------------------------------------------- */
+.timer { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--crema); }
+.timer[hidden] { display: none; }
+.timer.quasi { color: var(--ocra); }
+.timer.scaduto { color: #ff8a70; }
+.schermo .timer { font-size: 1.6rem; margin-left: auto; }
+@media (max-width: 420px) { .telefono .testata .timer:not([hidden]) ~ .voce { padding: 5px 9px; } .telefono .testata .stanza { display: none; } }
