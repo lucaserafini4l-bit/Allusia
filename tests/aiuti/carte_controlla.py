@@ -47,7 +47,7 @@ def uguali(bit, colore):
 
 
 def main(cartella):
-    attesi = ["%03d.webp" % n for n in range(1, 101)]
+    attesi = ["%03d.webp" % n for n in range(1, 100)]
     presenti = sorted(os.listdir(cartella))
     esito = {
         "mancanti": [f for f in attesi if f not in presenti],

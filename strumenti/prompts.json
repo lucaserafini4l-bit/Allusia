@@ -21,13 +21,13 @@
  },
  {
   "id": 3,
-  "scena": "Un vecchio orologio da parete usato come nido da due uccellini",
+  "scena": "Un lampione che si china su una panchina vuota come per ascoltare",
   "letture": [
-   "tempo",
-   "famiglia",
-   "casa"
+   "solitudine",
+   "conforto",
+   "curiosità"
   ],
-  "prompt": "Un vecchio orologio da parete usato come nido da due uccellini, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
+  "prompt": "Un lampione che si china su una panchina vuota come per ascoltare, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
  },
  {
   "id": 4,
@@ -988,15 +988,5 @@
    "fertilità"
   ],
   "prompt": "Un grammofono la cui musica fa crescere un giardino, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
- },
- {
-  "id": 100,
-  "scena": "Un lampione che si china su una panchina vuota come per ascoltare",
-  "letture": [
-   "solitudine",
-   "conforto",
-   "curiosità"
-  ],
-  "prompt": "Un lampione che si china su una panchina vuota come per ascoltare, illustrazione surreale a gouache e collage di carta, luce morbida, palette calda con blu profondi, nessun testo, nessun logo, nessun personaggio noto, nessuna imitazione di artisti"
  }
 ]

@@ -28,6 +28,7 @@
   let schermata = codice ? 'collego' : 'codice'; // codice | collego | nome | gioco | sostituito
   let vista = null;
   let selezione = [];
+  let cambio = null; // carte scelte per il cambio, oppure null se non si sta cambiando
   let bozza = '';
   let errore = '';
   let inviato = false;
@@ -122,6 +123,7 @@
       const { chat: messaggi, timer, ...resto } = dati.vista;
       if (cronometro) cronometro.aggiorna(timer);
       vista = resto;
+      Comune.usaMazzo(vista.mazzoScelto);
       if (chat) chat.aggiorna(messaggi, vista.tu.n);
       schermata = 'gioco';
       errore = '';
@@ -130,6 +132,7 @@
       if (chiave !== chiaveTurno) {
         chiaveTurno = chiave;
         selezione = [];
+        cambio = null;
         chiudiZoom();
         if (vista.fase === 'indizio') bozza = '';
       }
@@ -202,8 +205,8 @@
   }
 
   function griglia(carte, opzioni = {}) {
-    const { azione, scelte = [], segni = () => null } = opzioni;
-    return el('div', { class: 'griglia' }, carte.map((id, i) => el('button', {
+    const { azione, scelte = [], segni = () => null, classe = '' } = opzioni;
+    return el('div', { class: ('griglia ' + classe).trim() }, carte.map((id, i) => el('button', {
       type: 'button',
       class: 'carta' + (scelte.includes(id) ? ' scelta' : ''),
       'data-carta': id,
@@ -221,7 +224,7 @@
     return el('ul', { class: 'classifica' }, ordinati.map((g) => el('li', { class: g.n === vista.tu.n ? 'io' : '' },
       el('span', { class: 'pallino', stile: `background:${g.colore}` }, Array.from(g.nome)[0].toLocaleUpperCase('it')),
       el('span', { class: 'nome' }, g.nome),
-      el('span', { class: 'stato' }, g.fatto ? '✓' : (g.connesso ? '' : 'scollegato')),
+      el('span', { class: 'stato' }, [g.doppio ? '×2 ' : '', g.fermo ? '‖ ' : '', g.fatto ? '✓' : (g.connesso ? '' : 'scollegato')].join('')),
       el('strong', null, g.punti))));
   }
 
@@ -265,6 +268,57 @@
     ];
   }
 
+  // I tre voti che si danno prima di cominciare.
+  function votazione() {
+    const mia = vista.tu.preferenza;
+    const gruppo = (titolo, chiave, voci) => el('div', { class: 'scelta-voto' },
+      el('p', null, titolo),
+      el('div', { class: 'riga' }, voci.map(([valore, testo, voti]) => el('button', {
+        type: 'button', class: 'voce' + (mia[chiave] === valore ? ' scelta' : ''),
+        'data-voto': chiave + '-' + valore, 'aria-pressed': mia[chiave] === valore ? 'true' : 'false',
+        onclick: () => mossa({ t: 'preferenza', preferenza: { [chiave]: valore } })
+      }, `${testo} · ${voti}`))));
+    const c = vista.sondaggio;
+    return el('div', { class: 'votazione' },
+      gruppo('Fino a che punteggio?', 'traguardo', Regole.TRAGUARDI.map((v) => [v, String(v), c.traguardo[v]])),
+      gruppo('Con quale mazzo?', 'stile', Object.entries(Regole.MAZZI).map(([v, nome]) => [v, nome, c.stile[v]])),
+      gruppo('Caselle speciali?', 'varianti', [[true, 'Sì', c.varianti.si], [false, 'No', c.varianti.no]]));
+  }
+
+  const carteDaCambiare = () => [
+    el('h2', null, 'Cambia 2 carte'),
+    el('p', null, `Tocca le 2 carte da scartare. Se confermi torni indietro di 1 casella e ne peschi 2 nuove.`),
+    griglia(vista.tu.mano, {
+      scelte: cambio,
+      azione: (id) => ({
+        testo: cambio.includes(id) ? 'Tieni' : 'Scarto questa',
+        fai: () => {
+          cambio = cambio.includes(id) ? cambio.filter((c) => c !== id) : [...cambio, id].slice(-Regole.CARTE_PER_CAMBIO);
+          disegna();
+        }
+      })
+    }),
+    el('div', { class: 'barra' },
+      el('button', {
+        class: 'bottone grande', type: 'button', 'data-azione': 'conferma-cambio',
+        disabled: inviato || cambio.length !== Regole.CARTE_PER_CAMBIO,
+        onclick: () => { const carte = cambio; cambio = null; mossa({ t: 'cambia', carte }); }
+      }, `Cambia e torna indietro (${cambio.length}/${Regole.CARTE_PER_CAMBIO})`),
+      el('button', { class: 'bottone secondario', type: 'button', 'data-azione': 'annulla-cambio', onclick: () => { cambio = null; disegna(); } }, 'Tengo le mie carte'))
+  ];
+
+  function pulsanteCambio() {
+    const tu = vista.tu;
+    if (!tu.cambi) return el('p', { class: 'sommesso' }, 'Hai usato tutti i cambi carte.');
+    return el('button', {
+      class: 'bottone secondario grande', type: 'button', 'data-azione': 'cambia', disabled: !tu.puoCambiare,
+      onclick: () => { selezione = []; cambio = []; disegna(); }
+    }, tu.puoCambiare ? `↻ Cambia 2 carte (−1 casella) · ne hai ${tu.cambi}` : `↻ Cambi disponibili: ${tu.cambi} (serve essere oltre la partenza)`);
+  }
+
+  const effetti = () => (vista.esito && vista.esito.effetti.length ? el('ul', { class: 'effetti' },
+    vista.esito.effetti.map((e) => el('li', null, Comune.fraseEffetto(e, (n) => giocatore(n).nome, Regole)))) : null);
+
   function faseAttesa() {
     const capo = vista.capo === vista.tu.n;
     const abbastanza = vista.giocatori.length >= Regole.MIN_GIOCATORI;
@@ -272,6 +326,7 @@
       el('h2', null, vista.inPausa ? 'Partita in pausa' : 'Sei dentro!'),
       el('p', null, abbastanza ? 'Quando ci siete tutti si parte.' : 'Aspettiamo almeno 3 giocatori…'),
       classifica(),
+      vista.inPausa ? null : votazione(),
       capo && abbastanza ? el('button', { class: 'bottone grande', type: 'button', 'data-azione': 'inizia', disabled: inviato, onclick: () => mossa({ t: 'inizia' }) },
         vista.inPausa ? 'Riprendi la partita' : 'Inizia la partita') : null
     ];
@@ -279,10 +334,12 @@
 
   function faseIndizio() {
     const tu = vista.tu;
+    if (cambio) return carteDaCambiare();
     if (vista.narratore !== tu.n) {
       return [
         el('h2', null, etichetta(vista.narratore), ' sta pensando all’indizio…'),
         el('p', { class: 'sommesso' }, 'Intanto guarda le tue carte.'),
+        pulsanteCambio(),
         griglia(tu.mano)
       ];
     }
@@ -290,6 +347,7 @@
       return [
         el('h2', null, 'Sei il Narratore!'),
         el('p', null, 'Tocca la carta su cui vuoi dare l’indizio.'),
+        pulsanteCambio(),
         griglia(tu.mano, { azione: (id) => ({ testo: 'Scelgo questa', fai: () => { selezione = [id]; disegna(); } }) })
       ];
     }
@@ -319,6 +377,7 @@
     if (tu.giocate.length) {
       return [el('h2', null, 'Carta giocata ✓'), citazione(), griglia(tu.giocate), el('p', null, 'Aspettiamo gli altri…'), classifica()];
     }
+    if (cambio) return carteDaCambiare();
     const quante = vista.daGiocare;
     const commuta = (id) => () => {
       if (selezione.includes(id)) selezione = selezione.filter((c) => c !== id);
@@ -331,6 +390,7 @@
       el('p', { class: 'turno' }, 'Indizio di ', etichetta(vista.narratore)),
       citazione(),
       el('p', null, quante === 2 ? 'Scegli due carte che gli somigliano.' : 'Scegli la carta che gli somiglia di più.'),
+      pulsanteCambio(),
       griglia(tu.mano, {
         scelte: selezione,
         azione: (id) => ({ testo: selezione.includes(id) ? 'Togli' : 'Scelgo questa', fai: commuta(id) })
@@ -348,16 +408,17 @@
     const tu = vista.tu;
     const segni = (id) => (tu.giocate.includes(id) ? el('span', { class: 'segno' }, 'tua') : (tu.voto === id ? el('span', { class: 'segno voto' }, 'votata') : null));
     if (vista.narratore === tu.n) {
-      return [el('h2', null, 'Stanno votando…'), citazione(), griglia(vista.tavolo, { segni }), classifica()];
+      return [el('h2', null, 'Stanno votando…'), citazione(), griglia(vista.tavolo, { segni, classe: 'al-voto' }), classifica()];
     }
     if (tu.voto !== null) {
-      return [el('h2', null, 'Voto registrato ✓'), citazione(), griglia(vista.tavolo, { segni, scelte: [tu.voto] }), classifica()];
+      return [el('h2', null, 'Voto registrato ✓'), citazione(), griglia(vista.tavolo, { segni, scelte: [tu.voto], classe: 'al-voto' }), classifica()];
     }
     return [
       el('p', { class: 'turno' }, 'Qual è la carta di ', etichetta(vista.narratore), '?'),
       citazione(),
       griglia(vista.tavolo, {
         segni,
+        classe: 'al-voto',
         azione: (id) => (tu.giocate.includes(id) ? null : { testo: 'Voto questa', fai: () => mossa({ t: 'voto', carta: id }) })
       })
     ];
@@ -376,6 +437,7 @@
         ? el('h2', { class: 'vittoria' }, vista.vincitori.includes(tu.n) ? 'Hai vinto! 🎉' : !vincitori.length ? 'Partita finita!' : (vincitori.length > 1 ? 'Vincono ' : 'Vince ') + vincitori.join(' e '))
         : el('h2', null, `+${guadagno} ${guadagno === 1 ? 'punto' : 'punti'}`),
       citazione(),
+      effetti(),
       !finale && puoAvanzare ? el('button', {
         class: 'bottone grande', type: 'button', 'data-azione': 'avanti', disabled: inviato,
         onclick: () => mossa({ t: 'avanti', turno: vista.turno })
@@ -440,10 +502,10 @@
   function disegna() {
     intestazione();
     // Si ridisegna solo se cambia qualcosa di visibile, così il campo di testo non perde il cursore.
-    const scrivendo = schermata === 'gioco' && vista && vista.fase === 'indizio' && vista.narratore === vista.tu.n;
+    const scrivendo = schermata === 'gioco' && vista && vista.fase === 'indizio' && vista.narratore === vista.tu.n && !cambio && selezione.length;
     const firma = JSON.stringify(scrivendo
       ? [schermata, vista.turno, vista.tu.mano, selezione, inviato]
-      : [schermata, errore, inviato, selezione, vista]);
+      : [schermata, errore, inviato, selezione, cambio, vista]);
     if (firma === ultimaFirma) return;
     ultimaFirma = firma;
     $('corpo').replaceChildren(...contenuto().filter(Boolean));

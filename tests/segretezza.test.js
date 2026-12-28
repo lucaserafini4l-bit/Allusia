@@ -34,10 +34,11 @@ function carteCitate(valore, percorso = '', trovate = []) {
 }
 
 const CAMPI_VISTA = ['fase', 'inPausa', 'turno', 'narratore', 'daGiocare', 'indizio', 'giocatori',
-  'carteCoperte', 'tavolo', 'esito', 'vincitori', 'stanza', 'capo', 'tu', 'chat', 'timer'];
+  'carteCoperte', 'tavolo', 'esito', 'vincitori', 'stanza', 'capo', 'tu', 'chat', 'timer',
+  'traguardo', 'mazzoScelto', 'varianti', 'caselle', 'sondaggio'];
 const CAMPI_CHAT = ['id', 'n', 'nome', 'colore', 'testo'];
-const CAMPI_GIOCATORE = ['n', 'nome', 'colore', 'punti', 'inGioco', 'fatto', 'connesso'];
-const CAMPI_TU = ['n', 'nome', 'mano', 'giocate', 'voto', 'inGioco'];
+const CAMPI_GIOCATORE = ['n', 'nome', 'colore', 'punti', 'inGioco', 'fatto', 'connesso', 'doppio', 'fermo'];
+const CAMPI_TU = ['n', 'nome', 'mano', 'giocate', 'voto', 'inGioco', 'preferenza', 'cambi', 'puoCambiare'];
 
 const sottoinsieme = (chiavi, ammesse, dove) => {
   for (const k of chiavi) assert.ok(ammesse.includes(k), `campo inatteso «${k}» in ${dove}`);
@@ -47,8 +48,9 @@ function controllaVista(vista, s, dove) {
   sottoinsieme(Object.keys(vista), CAMPI_VISTA, dove);
   vista.giocatori.forEach((g) => sottoinsieme(Object.keys(g), CAMPI_GIOCATORE, dove + ' giocatori'));
   vista.chat.forEach((m) => sottoinsieme(Object.keys(m), CAMPI_CHAT, dove + ' chat'));
-  const scoperto = ['voto', 'risultati', 'fine'].includes(s.fase);
   const conEsito = ['risultati', 'fine'].includes(s.fase);
+  // Al voto il tavolo arriva solo ai telefoni, non allo schermo comune.
+  const scoperto = conEsito || (s.fase === 'voto' && Boolean(vista.tu));
   const tavolo = scoperto ? s.tavolo : [];
   if (!conEsito) assert.equal(vista.esito, null, 'esito prima dei risultati, ' + dove);
   if (!scoperto) assert.deepEqual(vista.tavolo, [], 'tavolo scoperto troppo presto, ' + dove);

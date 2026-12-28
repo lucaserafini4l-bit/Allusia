@@ -46,7 +46,7 @@
       '2. Gli altri giocano la carta che gli somiglia di più (in 3 si giocano 2 carte a testa).',
       '3. Le carte si scoprono mescolate: tutti tranne il Narratore votano in segreto la sua. La propria non si può votare.',
       '4. Punti: se la trovano tutti o nessuno, Narratore 0 e gli altri 2. Altrimenti 3 al Narratore e 3 a chi ha indovinato. In più, +1 per ogni voto preso dalla tua carta (massimo 3).',
-      '5. Vince chi arriva a 30.',
+      '5. Vince chi arriva al traguardo: 30, 40 o 50, si vota prima di iniziare (con il mazzo e le caselle speciali).',
       '',
       '💡 L\'indizio migliore non è né troppo facile né impossibile!'
     ].join('\n');

@@ -20,7 +20,18 @@
     return nodo;
   }
 
-  const percorsoCarta = (id) => `assets/cards/${String(id).padStart(3, '0')}.webp`;
+  const CARTELLE = { gouache: 'cards', maiolica: 'maiolica' };
+  let mazzo = 'gouache';
+  const usaMazzo = (nome) => { if (CARTELLE[nome]) mazzo = nome; };
+  const percorsoCarta = (id) => `assets/${CARTELLE[mazzo]}/${String(id).padStart(3, '0')}.webp`;
+
+  // Frase che racconta l'effetto di una casella speciale.
+  function fraseEffetto(effetto, nomeDi, regole) {
+    const v = regole.VARIANTI[effetto.tipo];
+    let testo = v.testo;
+    if (effetto.tipo === 'scambio') testo = effetto.altro ? 'scambia posto con ' + nomeDi(effetto.altro) : 'è in testa: nessuno scambio';
+    return `${v.sigla} ${nomeDi(effetto.n)} (casella ${effetto.casella}): ${testo}.`;
+  }
 
   function immagine(id, etichetta) {
     return el('img', { src: percorsoCarta(id), alt: etichetta || 'Carta', width: 600, height: 900, decoding: 'async' });
@@ -54,7 +65,15 @@
       'Altrimenti: 3 punti al Narratore e 3 a chi ha indovinato.',
       'In più, chi non è Narratore prende 1 punto per ogni voto alle proprie carte (massimo 3).'
     ]],
-    ['La fine', ['Si ripesca e il ruolo di Narratore passa al giocatore successivo. Vince chi arriva a 30 punti; a parità di punteggio vincono insieme.']],
+    ['La fine', ['Si ripesca e il ruolo di Narratore passa al giocatore successivo. Vince chi arriva al traguardo (30, 40 o 50); a parità di punteggio vincono insieme.']],
+    ['Prima di iniziare', ['Dal telefono si vota il traguardo, il mazzo (Collage o Maioliche) e se giocare con le caselle speciali. A parità si sorteggia.']],
+    ['Cambio carte', ['Prima di giocare la tua carta puoi scartarne 2 e pescarne 2 nuove tornando indietro di 1 casella: 2 volte a partita (3 se si arriva a 50). Dalla partenza non si può.']],
+    ['Caselle speciali', [
+      'Valgono per chi termina il turno sulla casella (6, 8 o 10 secondo il traguardo).',
+      '×2: i punti del prossimo turno valgono doppio. ‖: al prossimo turno la pedina non avanza.',
+      '+3: avanza di 3. −5: torna indietro di 5.',
+      '⇄: scambia posto con chi ti precede. ↻: un cambio carte in più.'
+    ]],
     ['Consiglio', ['L’indizio migliore non è né troppo facile né impossibile: punta a farti capire da qualcuno, ma non da tutti.']]
   ];
 
@@ -89,5 +108,5 @@
     chiedi();
   }
 
-  radice.Comune = { el, percorsoCarta, immagine, svgQR, REGOLE, corpoRegole, mostraRegole, schermoAcceso };
+  radice.Comune = { el, usaMazzo, fraseEffetto, percorsoCarta, immagine, svgQR, REGOLE, corpoRegole, mostraRegole, schermoAcceso };
 })(typeof self !== 'undefined' ? self : this);
