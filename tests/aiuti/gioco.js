@@ -61,9 +61,9 @@ function controllaMazzo(s, contesto = '') {
     assert.equal(tutte.length, 0, 'carte in giro a partita non iniziata ' + contesto);
     return;
   }
-  assert.equal(tutte.length, 100, `carte in circolo ${tutte.length} invece di 100 ${contesto}`);
-  assert.equal(new Set(tutte).size, 100, 'carte duplicate ' + contesto);
-  assert.ok(tutte.every((c) => Number.isInteger(c) && c >= 1 && c <= 100), 'carta fuori intervallo ' + contesto);
+  assert.equal(tutte.length, 99, `carte in circolo ${tutte.length} invece di 99 ${contesto}`);
+  assert.equal(new Set(tutte).size, 99, 'carte duplicate ' + contesto);
+  assert.ok(tutte.every((c) => Number.isInteger(c) && c >= 1 && c <= 99), 'carta fuori intervallo ' + contesto);
   if (s.fase === 'voto') {
     const giocate = [s.cartaNarratore].concat(...Object.values(s.giocate));
     assert.deepEqual(ordinati(s.tavolo), ordinati(giocate), 'il tavolo non coincide con le carte giocate ' + contesto);

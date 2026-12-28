@@ -346,3 +346,13 @@ body[data-fase="voto"] .sala, body[data-fase="risultati"] .sala, body[data-fase=
 .timer.scaduto { color: #ff8a70; }
 .schermo .timer { font-size: 1.6rem; margin-left: auto; }
 @media (max-width: 420px) { .telefono .testata .timer:not([hidden]) ~ .voce { padding: 5px 9px; } .telefono .testata .stanza { display: none; } }
+
+/* --- Voto iniziale, cambio carte, caselle speciali ----------------------- */
+.votazione { margin: 10px 0; }
+.scelta-voto p { margin: 10px 0 0; font-weight: 700; }
+.scelta-voto .voce.scelta { background: var(--ocra); border-color: var(--ocra); color: var(--notte); font-weight: 800; }
+/* al voto due colonne fisse su ogni telefono: le posizioni restano confrontabili e sempre diverse */
+.griglia.al-voto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.effetti { margin: 8px 0; padding-left: 18px; color: var(--ocra); font-weight: 700; }
+.legenda { margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 12px; font-size: 0.85rem; color: var(--sommesso); }
+.legenda .sigla { display: inline-block; min-width: 28px; padding: 0 5px; border-radius: 9px; color: #fff; font-weight: 800; text-align: center; }

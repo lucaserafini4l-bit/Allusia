@@ -14,7 +14,7 @@ function rifiutata(s, mossa, messaggio) {
 }
 
 test('costanti del regolamento', () => {
-  assert.equal(Regole.TOTALE_CARTE, 100);
+  assert.equal(Regole.TOTALE_CARTE, 99);
   assert.equal(Regole.MIN_GIOCATORI, 3);
   assert.equal(Regole.MAX_GIOCATORI, 8);
   assert.equal(Regole.TRAGUARDO, 30);
@@ -28,7 +28,7 @@ test('costanti del regolamento', () => {
 });
 
 test('mescola: permutazione senza modificare l\'originale', () => {
-  const lista = Array.from({ length: 100 }, (_, i) => i + 1);
+  const lista = Array.from({ length: 99 }, (_, i) => i + 1);
   const originale = [...lista];
   const mescolata = Regole.mescola(lista, casoSeminato(5));
   assert.deepEqual(lista, originale);
@@ -75,7 +75,7 @@ for (let quanti = 3; quanti <= 8; quanti++) {
     assert.equal(s.turno, 1);
     assert.equal(s.narratore, 1);
     for (const g of s.giocatori) assert.equal(g.mano.length, attesa);
-    assert.equal(s.mazzo.length, 100 - quanti * attesa);
+    assert.equal(s.mazzo.length, 99 - quanti * attesa);
     controllaMazzo(s);
   });
 
@@ -227,11 +227,12 @@ test('prossimo turno: si ripesca, ruota il Narratore e gli scarti si accumulano'
 
 test('vista pubblica: niente mani, niente mazzo, tavolo e proprietari solo quando si può', () => {
   const { s, caso } = partita(4);
-  const chiavi = ['fase', 'inPausa', 'turno', 'narratore', 'daGiocare', 'indizio', 'giocatori', 'carteCoperte', 'tavolo', 'esito', 'vincitori'];
+  const chiavi = ['fase', 'inPausa', 'turno', 'narratore', 'daGiocare', 'indizio', 'giocatori', 'carteCoperte', 'tavolo', 'esito', 'vincitori',
+    'traguardo', 'mazzoScelto', 'varianti', 'caselle', 'sondaggio'];
   const controlla = () => {
     const v = Regole.vistaPubblica(s);
     assert.deepEqual(Object.keys(v).sort(), [...chiavi].sort());
-    for (const g of v.giocatori) assert.deepEqual(Object.keys(g).sort(), ['colore', 'fatto', 'inGioco', 'n', 'nome', 'punti']);
+    for (const g of v.giocatori) assert.deepEqual(Object.keys(g).sort(), ['colore', 'doppio', 'fatto', 'fermo', 'inGioco', 'n', 'nome', 'punti']);
     return v;
   };
   assert.equal(controlla().esito, null);
@@ -242,7 +243,9 @@ test('vista pubblica: niente mani, niente mazzo, tavolo e proprietari solo quand
   assert.equal(v.indizio, 'segreto');
   for (const n of altri(s)) Regole.giocaCarte(s, n, [mano(s, n)[0]], caso);
   v = controlla();
-  assert.equal(v.tavolo.length, 4);
+  assert.deepEqual(v.tavolo, [], 'al voto lo schermo comune non mostra le carte');
+  assert.equal(v.carteCoperte, 4);
+  assert.equal(Regole.vistaGiocatore(s, 2).tavolo.length, 4);
   assert.equal(v.esito, null);
   for (const n of altri(s)) Regole.vota(s, n, s.tavolo.find((c) => !s.giocate[n].includes(c)));
   v = controlla();

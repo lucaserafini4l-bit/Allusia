@@ -160,6 +160,19 @@
         .map(([n, p]) => el('span', { class: 'etichetta', stile: `--colore:${colore(v, Number(n))}` }, `${nomeDi(v, Number(n))} +${p}`))));
   }
 
+  function riepilogoVoti(v) {
+    if (!v.sondaggio) return null;
+    const riga = (titolo, voci) => el('p', null, el('strong', null, titolo + ': '), voci.join(' · '));
+    return el('div', { class: 'votazione' },
+      el('p', { class: 'sommesso' }, 'Si vota dal telefono. A parità si sorteggia.'),
+      riga('Traguardo', Regole.TRAGUARDI.map((t) => `${t} (${v.sondaggio.traguardo[t]})`)),
+      riga('Mazzo', Object.entries(Regole.MAZZI).map(([k, nome]) => `${nome} (${v.sondaggio.stile[k]})`)),
+      riga('Caselle speciali', [`Sì (${v.sondaggio.varianti.si})`, `No (${v.sondaggio.varianti.no})`]));
+  }
+
+  const legenda = (v) => (Object.keys(v.caselle).length ? el('ul', { class: 'legenda' },
+    Object.values(Regole.VARIANTI).map((x) => el('li', null, el('span', { class: 'sigla', stile: `background:${x.colore}` }, x.sigla), ' ', x.testo))) : null);
+
   const indizio = (v) => el('blockquote', { class: 'indizio' }, v.indizio);
 
   function contenuto(v) {
@@ -170,6 +183,7 @@
         el('h2', null, v.inPausa ? 'Partita in pausa' : 'Entrate in partita'),
         riquadroQR(false),
         elencoGiocatori(v),
+        riepilogoVoti(v),
         el('button', { class: 'bottone grande', type: 'button', 'data-azione': 'inizia', disabled: pochi, onclick: () => prova(() => sala.inizia()) },
           v.inPausa ? 'Riprendi la partita' : 'Inizia la partita'),
         pochi ? el('p', { class: 'sommesso' }, 'Servono almeno 3 giocatori.') : null
@@ -197,8 +211,8 @@
       return [
         el('p', { class: 'turno' }, `Turno ${v.turno} · qual è la carta di ${narratore}?`),
         indizio(v),
-        tavolo(v),
-        el('p', { class: 'sommesso' }, 'Votate in segreto dal telefono.'),
+        el('div', { class: 'coperte' }, Array.from({ length: v.carteCoperte }, () => el('span', { class: 'dorso' }))),
+        el('p', { class: 'sommesso' }, 'Guardate le carte sul telefono (ognuno le ha in ordine diverso) e votate in segreto.'),
         elencoGiocatori(v)
       ];
     }
@@ -209,6 +223,7 @@
         : el('p', { class: 'turno' }, `Turno ${v.turno} · risultati`),
       indizio(v),
       riepilogo(v),
+      v.esito && v.esito.effetti.length ? el('ul', { class: 'effetti' }, v.esito.effetti.map((x) => el('li', null, Comune.fraseEffetto(x, (n) => nomeDi(v, n), Regole)))) : null,
       finale
         ? el('button', { class: 'bottone grande', type: 'button', 'data-azione': 'ricomincia', onclick: () => prova(() => sala.ricomincia()) }, 'Nuova partita')
         : el('button', { class: 'bottone grande', type: 'button', 'data-azione': 'avanti', onclick: () => prova(() => sala.prossimoTurno()) }, 'Prossimo turno'),
@@ -220,10 +235,11 @@
   function disegna() {
     const v = sala.vista();
     document.body.dataset.fase = v.fase;
-    tabellone.aggiorna(v.giocatori);
+    Comune.usaMazzo(v.mazzoScelto);
+    tabellone.aggiorna(v.giocatori, { mazzo: v.mazzoScelto, traguardo: v.traguardo, caselle: v.caselle });
     if (chat) chat.aggiorna(v.chat);
     if (cronometro) cronometro.aggiorna(v.timer);
-    $('pannello').replaceChildren(...contenuto(v).filter(Boolean));
+    $('pannello').replaceChildren(...[...contenuto(v), legenda(v)].filter(Boolean));
     $('btnAzzera').textContent = daConfermare === 'azzera' ? 'Confermi?' : 'Azzera punti';
     $('btnStanza').textContent = daConfermare === 'stanza' ? 'Confermi?' : 'Nuova stanza';
   }

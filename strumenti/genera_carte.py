@@ -6,6 +6,7 @@ Uso, dalla cartella del progetto:
   python strumenti/genera_carte.py --solo 1,2,3,16   # solo alcune carte
   python strumenti/genera_carte.py                   # tutte le carte mancanti
   python strumenti/genera_carte.py --rifai 5,12      # nuova versione di carte gia' fatte
+  python strumenti/genera_carte.py --mazzo maiolica  # il secondo mazzo, stesse scene
 
 Chiavi: HF_API_KEY_ID e HF_API_KEY_SECRET nel file .env (o come variabili d'ambiente).
 Salta le carte gia' fatte, riprende quelle in sospeso senza ripagarle e non supera
@@ -83,7 +84,8 @@ def richiesta(metodo, url, corpo=None, intestazioni=None, auth=True, grezzo=Fals
 
 
 class Stato:
-    def __init__(self, percorso=STATO):
+    def __init__(self, percorso=None):
+        percorso = percorso or STATO
         self.percorso = percorso
         self.dati = {"spesa": 0.0, "carte": {}}
         if os.path.exists(percorso):
@@ -103,8 +105,9 @@ class Stato:
             self.dati["carte"].setdefault(str(n), {}).update(campi)
             self.salva()
 
-    def prenota(self, n, costo, tetto=TETTO_USD):
+    def prenota(self, n, costo, tetto=None):
         """Riserva la spesa e crea una nuova Idempotency-Key, prima di inviare."""
+        tetto = TETTO_USD if tetto is None else tetto
         with blocco:
             if self.dati["spesa"] + costo > tetto + 1e-9:
                 raise TettoRaggiunto("tetto di %.2f USD raggiunto (spesa stimata %.2f)" % (tetto, self.dati["spesa"]))
@@ -141,8 +144,30 @@ def salva_webp(dati, percorso):
     return buf.tell()
 
 
+# Il secondo mazzo dipinge le stesse scene come maiolica, in tinta col tabellone.
+STILE_MAIOLICA = (", dipinta a mano su un pannello di piastrelle di maiolica italiana: smalto bianco caldo, "
+                  "pennellate blu cobalto, verde ramina, giallo antimonio e bruno manganese, fughe sottili tra le "
+                  "piastrelle, craquelé, piccole volute blu agli angoli, visto di fronte a tutto campo, "
+                  "nessun testo, nessun numero, nessun logo, nessun personaggio noto, nessuna imitazione di artisti")
+MAZZO = "gouache"
+
+
+def usa_mazzo(nome):
+    """Cartella, originali e stato separati; il tetto di spesa resta uno per tutti i mazzi."""
+    global MAZZO, CARTE, ORIGINALI, STATO, TETTO_USD
+    if nome == "gouache":
+        return
+    MAZZO = nome
+    altro = Stato().dati["spesa"]
+    CARTE = os.path.join(RADICE, "assets", nome)
+    ORIGINALI = os.path.join(RADICE, "strumenti", "originali", nome)
+    STATO = os.path.join(RADICE, "strumenti", ".stato-%s.json" % nome)
+    TETTO_USD = TETTO_USD - altro
+
+
 def corpo_richiesta(carta):
-    return {"prompt": carta["prompt"], "aspect_ratio": "2:3", "resolution": "1k"}
+    prompt = carta["prompt"] if MAZZO == "gouache" else carta["scena"] + STILE_MAIOLICA
+    return {"prompt": prompt, "aspect_ratio": "2:3", "resolution": "1k"}
 
 
 def genera(carta, stato, costo, rifare):
@@ -208,7 +233,9 @@ def main():
     ap.add_argument("--rifai", help="carte da rigenerare, es. 5,12")
     ap.add_argument("--stima", action="store_true", help="mostra il prezzo e termina")
     ap.add_argument("--paralleli", type=int, default=4)
+    ap.add_argument("--mazzo", choices=["gouache", "maiolica"], default="gouache")
     a = ap.parse_args()
+    usa_mazzo(a.mazzo)
     with open(os.path.join(RADICE, "strumenti", "prompts.json"), encoding="utf-8") as f:
         carte = json.load(f)
     rifare = numeri(a.rifai)

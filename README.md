@@ -1,6 +1,6 @@
 # Allusia
 
-Gioco di carte narrativo a indizi ambigui, da 3 a 8 giocatori: il tabellone su PC o TV, le carte nel telefono di ciascuno. 100 carte illustrate, niente da installare.
+Gioco di carte narrativo a indizi ambigui, da 3 a 8 giocatori: il tabellone su PC o TV, le carte nel telefono di ciascuno. due mazzi da 99 carte illustrate (Collage e Maioliche), niente da installare.
 
 ## Gioca
 
@@ -15,7 +15,8 @@ Questo QR apre il sito pubblicato. Il QR per **entrare in una partita** compare 
 
 1. Apri il tabellone su uno schermo che resti acceso.
 2. Ogni giocatore inquadra il QR (o apre il link ricevuto), scrive il nome ed entra.
-3. Con almeno 3 giocatori premi **Inizia la partita**.
+3. Ognuno vota dal telefono **traguardo** (30, 40 o 50), **mazzo** e **caselle speciali**; a parità si sorteggia.
+4. Con almeno 3 giocatori premi **Inizia la partita**.
 
 Per usare un codice scelto da te, apri `…/Allusia/?stanza=ABCD` (4 lettere).
 
@@ -29,7 +30,26 @@ Per usare un codice scelto da te, apri `…/Allusia/?stanza=ABCD` (4 lettere).
   - se la trovano tutti o nessuno: Narratore 0, gli altri 2;
   - altrimenti: 3 al Narratore e 3 a chi indovina;
   - in più, chi non è Narratore prende 1 punto per ogni voto alle proprie carte (massimo 3).
-- **Fine:** si ripesca, il ruolo ruota, gli scarti si rimescolano. A 30 punti la partita finisce; in caso di parità ci sono più vincitori.
+- **Fine:** si ripesca, il ruolo ruota, gli scarti si rimescolano. Al traguardo scelto (30, 40 o 50) la partita finisce; in caso di parità ci sono più vincitori.
+
+- **Al voto** ogni telefono mostra le carte in un ordine diverso: in nessuna posizione due giocatori vedono la stessa carta. Lo schermo comune mostra solo i dorsi.
+
+## Cambio carte
+
+Prima di giocare la propria carta si possono scartare 2 carte e pescarne 2 nuove, tornando indietro di 1 casella: 2 volte a partita (3 se si arriva a 50). Dalla partenza non si può, perché non c'è una casella indietro.
+
+## Caselle speciali
+
+Se la stanza le vota, sul percorso compaiono 6, 8 o 10 caselle (traguardo 30, 40 o 50) in posti sorteggiati. Valgono per chi **termina il turno** sulla casella; gli spostamenti che provocano non ne attivano altre.
+
+| Segno | Effetto |
+|---|---|
+| ×2 | i punti del prossimo turno valgono doppio |
+| ‖ | al prossimo turno la pedina non avanza |
+| +3 | avanza di 3 caselle |
+| −5 | torna indietro di 5 caselle |
+| ⇄ | scambia posto con chi ti precede |
+| ↻ | un cambio carte in più |
 
 ## Timer
 
@@ -41,7 +61,7 @@ Il pulsante **💬 Chat** in alto è disponibile in ogni momento: si scrive dal 
 
 ## Tabellone da stampare
 
-[`assets/tabellone.svg`](assets/tabellone.svg): formato A3 orizzontale, pannello di maiolica con il percorso da 0 a 30 (il dipinto è generato con Higgsfield, numeri e pedine sono disegnati dal codice).
+[`assets/tabellone.svg`](assets/tabellone.svg): formato A3 orizzontale, pannello di maiolica con il percorso da 0 a 50 (sullo schermo ci sono due tabelloni, Collage e Maioliche, da 50 caselle: con il traguardo a 30 o 40 l'arrivo si sposta sulla casella scelta) (il dipinto è generato con Higgsfield, numeri e pedine sono disegnati dal codice).
 
 ## Se qualcosa non va
 
@@ -88,6 +108,7 @@ Le illustrazioni sono generate con intelligenza artificiale (Higgsfield, modello
 ```bash
 python strumenti/genera_carte.py --stima
 python strumenti/genera_carte.py
+python strumenti/genera_carte.py --mazzo maiolica
 ```
 
 ## Licenze

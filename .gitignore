@@ -3,6 +3,6 @@
 !.env.example
 __pycache__/
 *.log
-strumenti/.stato.json
+strumenti/.stato*.json
 strumenti/originali/
 messaggio-whatsapp.txt

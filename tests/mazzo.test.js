@@ -7,7 +7,7 @@ const {
   Regole, casoSeminato, scegli, attivi, tavoloDi, controllaMazzo, mossaCasuale
 } = require('./aiuti/gioco.js');
 
-test('600 partite movimentate: 100 carte sempre, nessun blocco', () => {
+test('600 partite movimentate: 99 carte sempre, nessun blocco', () => {
   const visti = { pause: 0, riprese: 0, uscite: {}, arrivi: 0, fini: 0 };
   let nomi = 0;
   for (let seme = 1; seme <= 600; seme++) {
@@ -61,7 +61,7 @@ test('600 partite movimentate: 100 carte sempre, nessun blocco', () => {
   }
 });
 
-test('il mazzo iniziale ha le carte da 1 a 100, mescolate in modo diverso ogni volta', () => {
+test('il mazzo iniziale ha le carte da 1 a 99, mescolate in modo diverso ogni volta', () => {
   const sequenze = new Set();
   for (let seme = 1; seme <= 50; seme++) {
     const { s, caso } = tavoloDi(8, seme);

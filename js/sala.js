@@ -29,7 +29,7 @@
       this.ora = ora;
       this.salva = salva;
       this.cambia = cambia;
-      this.stato = salvata ? salvata.stato : Regole.nuovaPartita();
+      this.stato = salvata ? Regole.aggiornaSalvata(salvata.stato) : Regole.nuovaPartita();
       this.segreti = salvata ? salvata.segreti : {}; // segreto del telefono -> numero giocatore
       this.connessioni = new Map(); // connessione -> { n, visto, muta }
       this.chat = salvata && Array.isArray(salvata.chat) ? salvata.chat : [];
@@ -152,6 +152,12 @@
           break;
         case 'gioca':
           Regole.giocaCarte(s, n, messaggio.carte, this.caso);
+          break;
+        case 'preferenza':
+          Regole.preferisci(s, n, messaggio.preferenza);
+          break;
+        case 'cambia':
+          Regole.cambiaCarte(s, n, messaggio.carte, this.caso);
           break;
         case 'voto':
           Regole.vota(s, n, messaggio.carta);
