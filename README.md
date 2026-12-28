@@ -1,6 +1,6 @@
 # Allusia
 
-Gioco di carte narrativo a indizi ambigui, da 3 a 8 giocatori: il tabellone su PC o TV, le carte nel telefono di ciascuno. due mazzi da 99 carte illustrate (Collage e Maioliche), niente da installare.
+Gioco di carte narrativo a indizi ambigui, da 3 a 8 giocatori: il tabellone su PC o TV, le carte nel telefono di ciascuno (si può giocare anche solo con i telefoni). Due mazzi da 99 carte illustrate (Collage e Maioliche), niente da installare.
 
 ## Gioca
 
@@ -19,6 +19,17 @@ Questo QR apre il sito pubblicato. Il QR per **entrare in una partita** compare 
 4. Con almeno 3 giocatori premi **Inizia la partita**.
 
 Per usare un codice scelto da te, apri `…/Allusia/?stanza=ABCD` (4 lettere).
+
+## Senza PC: solo telefoni
+
+Bastano 3 telefoni, uno per giocatore.
+
+1. Uno di voi apre <https://lucaserafini4l-bit.github.io/Allusia/gioca.html> e tocca **Crea partita da questo telefono**.
+2. Scrive il suo nome: compaiono il QR, il codice e il tasto per invitare su WhatsApp.
+3. Gli altri inquadrano il QR, scrivono il nome ed entrano.
+4. Ognuno vede le proprie carte; con **Vedi il tabellone** si guardano percorso e punti. Chi ha creato la partita da lì può anche rimostrare il QR, togliere un giocatore, azzerare i punti o chiudere la partita.
+
+La partita vive sul telefono di chi l'ha creata: deve tenere la pagina aperta e lo schermo acceso. Se passa a un'altra app o blocca lo schermo, gli altri aspettano che torni. Ricaricando la pagina la partita riprende da dove era.
 
 ## Regole
 
@@ -68,11 +79,11 @@ Il pulsante **💬 Chat** in alto è disponibile in ogni momento: si scrive dal 
 - **Telefono bloccato o pagina chiusa:** riapri il link; rientri con la stessa mano (stesso telefono e stesso browser).
 - **Tabellone ricaricato:** la partita riprende da dove era, sullo stesso computer e browser.
 - **Un giocatore se ne va:** sul tabellone tocca **×** accanto al nome.
-- **Il telefono non si collega:** controlla che il tabellone sia aperto. Alcune reti aziendali o pubbliche bloccano il collegamento diretto: prova con un'altra rete.
+- **Il telefono non si collega:** controlla che il tabellone (o il telefono che ospita) sia acceso, con la pagina aperta. Alcune reti aziendali o pubbliche bloccano il collegamento diretto: prova con un'altra rete.
 
 ## Come funziona
 
-Solo HTML, CSS e JavaScript, senza build e senza server proprio. Il tabellone tiene lo stato della partita; i telefoni si collegano con WebRTC tramite [PeerJS](https://peerjs.com/) (il servizio pubblico di PeerJS serve solo a farli incontrare). Ogni telefono riceve soltanto le proprie carte. Il QR è generato nel browser.
+Solo HTML, CSS e JavaScript, senza build e senza server proprio. Il tabellone (o, senza PC, il telefono di chi crea la partita) tiene lo stato della partita; i telefoni si collegano con WebRTC tramite [PeerJS](https://peerjs.com/) (il servizio pubblico di PeerJS serve solo a farli incontrare). Ogni telefono riceve soltanto le proprie carte. Il QR è generato nel browser.
 
 ```text
 index.html    tabellone (schermo principale)

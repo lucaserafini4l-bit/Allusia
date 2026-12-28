@@ -103,7 +103,10 @@ test('gli script caricati da ogni pagina bastano: nessun nome globale mancante a
   prima(host, 'js/regole.js', 'js/sala.js');
   const telefono = ordine('gioca.html');
   for (const f of ['vendor/peerjs/peerjs.min.js', 'js/regole.js', 'js/rete.js', 'js/comune.js']) prima(telefono, f, 'js/gioca.js');
-  assert.ok(!telefono.includes('js/host.js') && !telefono.includes('js/sala.js'));
+  // Il telefono può ospitare la partita («senza PC»), ma non è mai il tabellone comune.
+  for (const f of ['js/sala.js', 'js/tabellone.js', 'js/mappa.js', 'js/ospite.js', 'vendor/qrcode-generator/qrcode.js']) prima(telefono, f, 'js/gioca.js');
+  prima(telefono, 'js/regole.js', 'js/sala.js');
+  assert.ok(!telefono.includes('js/host.js'));
 });
 
 test('librerie di terzi con la loro licenza, e licenza del progetto', () => {

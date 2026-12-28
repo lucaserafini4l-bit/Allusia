@@ -8,7 +8,7 @@
   // ?posto=2 separa le identità quando si prova con più giocatori nello stesso browser.
   const posto = (parametri.get('posto') || '').replace(/\W/g, '').slice(0, 8);
   const suffisso = posto ? '.' + posto : '';
-  const codice = Rete.normalizzaCodice(parametri.get('stanza'));
+  let codice = Rete.normalizzaCodice(parametri.get('stanza'));
 
   const memoria = {};
   function leggi(chiave) {
@@ -24,6 +24,24 @@
     scrivi('allusia.segreto' + suffisso, segreto);
   }
   let nome = leggi('allusia.nome' + suffisso) || '';
+
+  // «Senza PC»: chi crea la partita la ospita nel proprio telefono.
+  const CHIAVE_OSPITE = 'allusia.ospite' + suffisso;
+  const puoOspitare = typeof Ospite !== 'undefined' && typeof Sala !== 'undefined';
+  if (puoOspitare && parametri.has('crea')) {
+    codice = Rete.codiceCasuale();
+    scrivi(CHIAVE_OSPITE, codice);
+    const url = new URL(location.href);
+    url.searchParams.delete('crea');
+    url.searchParams.set('stanza', codice);
+    history.replaceState(null, '', url);
+  }
+  const ospito = puoOspitare && Boolean(codice) && leggi(CHIAVE_OSPITE) === codice;
+  const indirizzoInvito = ospito ? Rete.indirizzoGiocatore(location.href, codice) : '';
+  const paginaTelefono = (extra) => 'gioca.html' + [posto ? 'posto=' + posto : '', extra].filter(Boolean).map((p, i) => (i ? '&' : '?') + p).join('');
+  let ospitata = null;
+  let mappa = null;
+  let daConfermare = null; // comando di chi ospita in attesa del secondo tocco
 
   let schermata = codice ? 'collego' : 'codice'; // codice | collego | nome | gioco | sostituito
   let vista = null;
@@ -99,13 +117,13 @@
     });
     peer.on('error', (e) => {
       if (!attuale()) return;
-      if (e.type === 'peer-unavailable') statoRete(`La stanza ${codice} non è aperta: controlla che il tabellone sia acceso. Riprovo…`);
+      if (e.type === 'peer-unavailable') statoRete(`La stanza ${codice} non è aperta: controlla che il tabellone (o il telefono di chi ha creato la partita) sia acceso, con la pagina aperta. Riprovo…`);
       riprova();
     });
   }
 
   function riprova() {
-    if (attesa || schermata === 'sostituito') return;
+    if (ospito || attesa || schermata === 'sostituito') return;
     if ($('rete').hidden) statoRete('Collegamento perso. Riprovo…');
     tentativi += 1;
     attesa = setTimeout(collega, Math.min(1000 * tentativi, 5000));
@@ -163,6 +181,7 @@
       statoRete('');
     }
     disegna();
+    if (mappa) mappa.aggiorna();
   }
 
   // --- Azioni -------------------------------------------------------------
@@ -235,7 +254,7 @@
     });
     return [
       el('h2', null, 'Codice stanza'),
-      el('p', null, 'Sono le 4 lettere scritte sul tabellone.'),
+      el('p', null, 'Sono le 4 lettere scritte sul tabellone, o sul telefono di chi ha creato la partita.'),
       el('form', {
         onsubmit: (e) => {
           e.preventDefault();
@@ -245,8 +264,18 @@
           url.searchParams.set('stanza', scelto);
           location.href = url.href;
         }
-      }, campo, el('button', { class: 'bottone grande', type: 'submit' }, 'Avanti'))
+      }, campo, el('button', { class: 'bottone grande', type: 'submit' }, 'Avanti')),
+      puoOspitare ? senzaPC() : null
     ];
+  }
+
+  function senzaPC() {
+    const mia = Rete.normalizzaCodice(leggi(CHIAVE_OSPITE));
+    return el('div', { class: 'senza-pc' },
+      el('h2', null, 'Senza PC'),
+      el('p', null, 'Non avete un PC o una TV? Crea la partita da questo telefono: gli altri entrano con il tuo QR.'),
+      mia ? el('a', { class: 'bottone grande', 'data-azione': 'riprendi', href: paginaTelefono('stanza=' + mia) }, 'Riprendi la tua partita ' + mia) : null,
+      el('a', { class: 'bottone secondario grande', 'data-azione': 'crea', href: paginaTelefono('crea=1') }, mia ? 'Crea una nuova partita' : 'Crea partita da questo telefono'));
   }
 
   function schermataNome() {
@@ -254,7 +283,8 @@
     campo.value = nome;
     campo.addEventListener('input', () => { nome = campo.value; });
     return [
-      el('h2', null, 'Entra in partita'),
+      el('h2', null, ospito ? 'La partita è pronta' : 'Entra in partita'),
+      ospito ? el('p', null, 'Scrivi il tuo nome: poi compare il QR per far entrare gli altri.') : null,
       errore ? el('p', { class: 'errore' }, errore) : null,
       el('form', {
         onsubmit: (e) => {
@@ -325,6 +355,7 @@
     return [
       el('h2', null, vista.inPausa ? 'Partita in pausa' : 'Sei dentro!'),
       el('p', null, abbastanza ? 'Quando ci siete tutti si parte.' : 'Aspettiamo almeno 3 giocatori…'),
+      ospito ? Mappa.invito(indirizzoInvito, codice, avviso) : null,
       classifica(),
       vista.inPausa ? null : votazione(),
       capo && abbastanza ? el('button', { class: 'bottone grande', type: 'button', 'data-azione': 'inizia', disabled: inviato, onclick: () => mossa({ t: 'inizia' }) },
@@ -472,9 +503,9 @@
     if (schermata === 'nome') return schermataNome();
     if (schermata === 'collego' || !vista) {
       return [
-        el('h2', null, 'Mi collego…'),
+        el('h2', null, ospito ? 'Apro la partita…' : 'Mi collego…'),
         el('p', { class: 'sommesso' }, 'Stanza ' + codice),
-        el('p', null, el('a', { class: 'bottone secondario', href: 'gioca.html' + (posto ? '?posto=' + posto : '') }, 'Cambia codice'))
+        el('p', null, el('a', { class: 'bottone secondario', href: paginaTelefono() }, 'Cambia codice'))
       ];
     }
     if (!vista.tu.inGioco && vista.fase !== 'attesa' && vista.fase !== 'fine') {
@@ -511,6 +542,58 @@
     $('corpo').replaceChildren(...contenuto().filter(Boolean));
   }
 
+  // --- Tabellone sul telefono ---------------------------------------------
+  function conferma(chiave, azione) {
+    if (daConfermare === chiave) {
+      daConfermare = null;
+      azione();
+    } else {
+      daConfermare = chiave;
+      setTimeout(() => { if (daConfermare === chiave) { daConfermare = null; mappa.aggiorna(); } }, 4000);
+    }
+    mappa.aggiorna();
+  }
+
+  const comando = (chiave, testo, azione, classe = 'secondario') => el('button', {
+    class: 'bottone grande ' + (daConfermare === chiave ? '' : classe), type: 'button', 'data-azione': chiave,
+    onclick: () => conferma(chiave, azione)
+  }, daConfermare === chiave ? 'Tocca ancora per confermare' : testo);
+
+  function sottoIlTabellone(v) {
+    const io = vista && schermata === 'gioco' ? vista.tu.n : null;
+    const righe = [...v.giocatori].sort((a, b) => b.punti - a.punti || a.n - b.n).map((g) => el('li', { class: g.n === io ? 'io' : '' },
+      el('span', { class: 'pallino', stile: `background:${g.colore}` }, Array.from(g.nome)[0].toLocaleUpperCase('it')),
+      el('span', { class: 'nome' }, g.nome),
+      el('span', { class: 'stato' }, g.connesso ? '' : 'scollegato'),
+      el('strong', { class: 'punti' }, g.punti),
+      ospito && g.n !== io ? el('button', {
+        class: 'togli' + (daConfermare === 'togli-' + g.n ? ' attivo' : ''), type: 'button', title: 'Togli dalla partita',
+        'data-azione': 'togli-' + g.n, onclick: () => conferma('togli-' + g.n, () => ospitata.rimuovi(g.n))
+      }, daConfermare === 'togli-' + g.n ? 'Togliere?' : '×') : null));
+    const speciali = Object.keys(v.caselle).length ? el('ul', { class: 'legenda' }, Object.values(Regole.VARIANTI).map((x) =>
+      el('li', null, el('span', { class: 'sigla', stile: `background:${x.colore}` }, x.sigla), ' ', x.testo))) : null;
+    return [
+      el('ul', { class: 'classifica' }, righe),
+      speciali,
+      ...(ospito ? [
+        Mappa.invito(indirizzoInvito, codice, avviso),
+        comando('azzera', 'Azzera i punti e ricomincia', () => ospitata.ricomincia()),
+        comando('chiudi-partita', 'Chiudi la partita', () => {
+          ospitata.chiudi();
+          try { localStorage.removeItem(CHIAVE_OSPITE); } catch (e) { delete memoria[CHIAVE_OSPITE]; }
+          location.href = paginaTelefono();
+        })
+      ] : [])
+    ];
+  }
+
+  if (typeof Mappa !== 'undefined' && typeof Tabellone !== 'undefined' && $('btnTabellone')) {
+    mappa = Mappa.crea($('btnTabellone'), {
+      vista: () => (ospito ? ospitata && ospitata.vista() : (schermata === 'gioco' ? vista : null)),
+      extra: sottoIlTabellone
+    });
+  }
+
   $('btnRegole').addEventListener('click', mostraRegole);
   $('uscita').addEventListener('click', () => {
     if (!confermaUscita) {
@@ -525,7 +608,28 @@
   });
 
   disegna();
-  if (codice) {
+  if (ospito) {
+    ospitata = Ospite.avvia({
+      codice,
+      leggi,
+      scrivi,
+      collegato: (interna) => {
+        connessione = interna;
+        invia({ t: 'entra', segreto, nome: '' });
+      },
+      scollegato: () => {
+        connessione = null;
+        vista = null;
+        schermata = 'collego';
+        if (chat) chat.nascondi();
+        if (cronometro) cronometro.aggiorna(null);
+        disegna();
+      },
+      ricevi,
+      cambia: () => { if (mappa) mappa.aggiorna(); },
+      rete: statoRete
+    });
+  } else if (codice) {
     collega();
     setInterval(() => {
       if (schermata === 'sostituito' || !connessione || !connessione.open) return;

@@ -181,6 +181,7 @@
       const pochi = v.giocatori.length < Regole.MIN_GIOCATORI;
       return [
         el('h2', null, v.inPausa ? 'Partita in pausa' : 'Entrate in partita'),
+        v.giocatori.length ? null : el('p', null, el('a', { class: 'bottone secondario', 'data-azione': 'senza-pc', href: 'gioca.html?crea=1' }, '📱 Senza PC? Crea la partita da un telefono')),
         riquadroQR(false),
         elencoGiocatori(v),
         riepilogoVoti(v),

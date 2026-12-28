@@ -54,7 +54,7 @@
   }
 
   const REGOLE = [
-    ['Occorrente', ['Uno schermo (PC, tablet o TV) con il tabellone e un telefono per ogni giocatore. Da 3 a 8 giocatori, 6 carte a testa (7 se si è in 3).']],
+    ['Occorrente', ['Un telefono per ogni giocatore e il tabellone su PC, tablet o TV. Senza schermo comune, uno di voi crea la partita dal telefono e il tabellone si apre con il pulsante «Vedi il tabellone». Da 3 a 8 giocatori, 6 carte a testa (7 se si è in 3).']],
     ['Il turno', [
       'Il Narratore sceglie una carta dalla sua mano e scrive un indizio: una parola, una frase, un ricordo, un verso di canzone.',
       'Gli altri giocano la carta che somiglia di più all’indizio (in 3 giocatori, due carte a testa).',

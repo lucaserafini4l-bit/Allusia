@@ -13,7 +13,8 @@
   </style>
 </head>
 <body>
-  <!-- Parametri: ?giocatori=3..8  &passo=ms  &fermo=1 (non gioca, apre soltanto) -->
+  <!-- Parametri: ?giocatori=3..8  &passo=ms  &fermo=1 (non gioca, apre soltanto)
+       &senzapc=1 (nessun tabellone: il primo telefono crea la partita e la ospita) -->
   <div id="stato">Avvio…</div>
   <iframe id="host" title="Tabellone"></iframe>
   <div id="telefoni"></div>
@@ -27,19 +28,36 @@
     const esito = window.simulazione = { stanza, quanti, finita: false, errori: [], turni: 0, punti: null, vincitori: null, mosse: 0 };
     const prefisso = 's' + Date.now().toString(36).slice(-5);
 
+    const senzaPC = Boolean(parametri.get('senzapc'));
     const host = document.getElementById('host');
-    host.src = '../index.html?stanza=' + stanza;
     const telefoni = [];
-    function apriTelefoni() {
-      for (let i = 0; i < quanti; i++) {
-        const f = document.createElement('iframe');
-        f.title = 'Telefono ' + (i + 1);
-        f.src = `../gioca.html?stanza=${stanza}&posto=${prefisso}${i}`;
-        document.getElementById('telefoni').append(f);
-        telefoni.push(f);
-      }
+    function apriTelefono(i, richiesta) {
+      const f = document.createElement('iframe');
+      f.title = 'Telefono ' + (i + 1);
+      f.src = `../gioca.html?${richiesta}&posto=${prefisso}${i}`;
+      document.getElementById('telefoni').append(f);
+      telefoni.push(f);
     }
-    host.addEventListener('load', () => setTimeout(apriTelefoni, 800), { once: true });
+    function apriTelefoni(da) {
+      for (let i = da; i < quanti; i++) apriTelefono(i, 'stanza=' + esito.stanza);
+    }
+    const ospitata = () => JSON.parse(localStorage.getItem('allusia.sala.' + esito.stanza) || 'null');
+    if (senzaPC) {
+      host.remove();
+      esito.stanza = '';
+      apriTelefono(0, 'crea=1');
+      const attesa = setInterval(() => {
+        const codice = localStorage.getItem('allusia.ospite.' + prefisso + '0');
+        const sala = codice && JSON.parse(localStorage.getItem('allusia.sala.' + codice) || 'null');
+        if (codice) esito.stanza = codice;
+        muovi(telefoni[0], 0);
+        // Gli altri entrano quando chi ospita è già dentro.
+        if (sala && sala.stato.giocatori.length) { clearInterval(attesa); apriTelefoni(1); }
+      }, 600);
+    } else {
+      host.src = '../index.html?stanza=' + stanza;
+      host.addEventListener('load', () => setTimeout(() => apriTelefoni(0), 800), { once: true });
+    }
 
     const q = (f, s) => f.contentDocument && f.contentDocument.querySelector(s);
     const scrivi = (campo, valore) => { campo.value = valore; campo.dispatchEvent(new Event('input', { bubbles: true })); };
@@ -81,10 +99,40 @@
       return true;
     }
 
+    function scriviStato(fase) {
+      document.getElementById('stato').textContent =
+        `Stanza ${esito.stanza} · ${quanti} giocatori · fase ${fase} · turni ${esito.turni} · mosse ${esito.mosse}` +
+        (esito.finita ? ` · FINITA: ${esito.vincitori} [${esito.punti.join(', ')}]` : '');
+    }
+
+    function giraSenzaPC() {
+      try {
+        const sala = ospitata();
+        if (!sala) return;
+        const s = sala.stato;
+        if (s.fase === 'attesa') {
+          const inizia = q(telefoni[0], '[data-azione="inizia"]');
+          if (s.giocatori.length === quanti && inizia && !inizia.disabled) inizia.click();
+          else telefoni.forEach(muovi);
+        } else if (s.fase === 'fine') {
+          clearInterval(timer);
+          esito.finita = true;
+          esito.punti = s.giocatori.map((g) => g.nome + ':' + g.punti);
+          esito.vincitori = s.giocatori.filter((g) => s.vincitori.includes(g.n)).map((g) => g.nome).join(' e ');
+        } else {
+          for (let i = 0; i < telefoni.length; i++) if (muovi(telefoni[i], i)) esito.mosse++;
+        }
+        scriviStato(s.fase);
+      } catch (e) {
+        esito.errori.push(String(e));
+      }
+    }
+
     let giri = 0;
     const timer = setInterval(() => {
       if (parametri.get('fermo') || telefoni.length < quanti) return;
       giri++;
+      if (senzaPC) { giraSenzaPC(); return; }
       try {
         const vistaHost = host.contentDocument;
         const fase = vistaHost.body.dataset.fase;
@@ -102,9 +150,7 @@
         } else {
           for (let i = 0; i < telefoni.length; i++) if (muovi(telefoni[i], i)) esito.mosse++;
         }
-        document.getElementById('stato').textContent =
-          `Stanza ${stanza} · ${quanti} giocatori · fase ${fase} · turni ${esito.turni} · mosse ${esito.mosse}` +
-          (esito.finita ? ` · FINITA: ${esito.vincitori} [${esito.punti.join(', ')}]` : '');
+        scriviStato(fase);
       } catch (e) {
         esito.errori.push(String(e));
       }
